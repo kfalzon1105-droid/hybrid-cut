@@ -116,8 +116,8 @@
             border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer;
         }
         
-        .top-nav { display: flex; background-color: #1a1a1a; overflow-x: auto; padding: 10px 15px; gap: 10px; }
-        .top-nav button { background-color: #333; color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; }
+        .top-nav { display: flex; background-color: #1a1a1a; overflow-x: auto; padding: 10px 15px; gap: 10px; white-space: nowrap; }
+        .top-nav button { background-color: #333; color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; flex-shrink: 0; }
         .top-nav button.active { background-color: var(--primary); color: var(--bg-color); }
         
         nav.bottom-nav {
@@ -155,9 +155,12 @@
     <div id="workouts-view" class="main-view active">
         <div class="top-nav">
             <button class="day-btn active" onclick="showDay('day1', this)">Mon</button>
+            <button class="day-btn" onclick="showDay('day_tue', this)">Tue</button>
             <button class="day-btn" onclick="showDay('day2', this)">Wed</button>
+            <button class="day-btn" onclick="showDay('day_thu', this)">Thu</button>
             <button class="day-btn" onclick="showDay('day3', this)">Fri</button>
             <button class="day-btn" onclick="showDay('day4', this)">Sat</button>
+            <button class="day-btn" onclick="showDay('day_sun', this)">Sun</button>
         </div>
 
         <div id="day1" class="day-container active">
@@ -237,6 +240,14 @@
             <button class="log-btn" onclick="saveWorkout('day1', 'Mon: Heavy Lower')">Save Workout Log</button>
         </div>
 
+        <div id="day_tue" class="day-container">
+            <h2>Tue: Active Recovery</h2>
+            <div class="warmup-card">
+                <h3>Rest Day</h3>
+                Use today to recover. Light stretching, a walk, or complete rest. Let the muscles rebuild.
+            </div>
+        </div>
+
         <div id="day2" class="day-container">
             <h2>Wed: Reformer Core</h2>
             
@@ -280,6 +291,14 @@
             </div>
 
             <button class="log-btn" onclick="saveWorkout('day2', 'Wed: Reformer Core')">Save Workout Log</button>
+        </div>
+
+        <div id="day_thu" class="day-container">
+            <h2>Thu: Active Recovery</h2>
+            <div class="warmup-card">
+                <h3>Rest Day</h3>
+                Use today to recover. Focus on joint mobility or enjoy a complete rest day.
+            </div>
         </div>
 
         <div id="day3" class="day-container">
@@ -380,18 +399,4 @@
             
             <div class="warmup-card">
                 <h3>🔥 Warm-Up</h3>
-                1. <strong>Activation:</strong> 15 bodyweight glute bridges on the floor.<br>
-                2. <strong>Stretch:</strong> Eve's Lunge (1 light spring) for 30s per leg.<br>
-                3. <strong>Prep:</strong> 15 reps of parallel footwork on a light spring.
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Footwork" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Springs">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" o
+       
