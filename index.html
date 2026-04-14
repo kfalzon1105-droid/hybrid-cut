@@ -33,37 +33,32 @@
             top: 0;
             z-index: 100;
         }
-        .main-view {
-            display: none;
-        }
-        .main-view.active {
-            display: block;
-        }
-        .day-container {
-            display: none;
+        .main-view { display: none; }
+        .main-view.active { display: block; }
+        .day-container { display: none; padding: 15px 0; }
+        .day-container.active { display: block; }
+        h2 { color: var(--primary); margin-top: 10px; padding: 0 15px; }
+        
+        .warmup-card {
+            background-color: #252525;
+            border-left: 4px solid var(--secondary);
+            border-radius: 5px;
             padding: 15px;
+            margin: 0 15px 20px 15px;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
         }
-        .day-container.active {
-            display: block;
-        }
-        h2 {
-            color: var(--primary);
-            margin-top: 10px;
-            padding: 0 15px;
-        }
-        h3 {
-            color: var(--secondary);
-            margin-bottom: 5px;
-        }
+        .warmup-card h3 { margin-top: 0; color: var(--secondary); font-size: 16px; margin-bottom: 8px; }
+        
         .exercise-card {
             background-color: var(--card-bg);
             border-radius: 10px;
             padding: 15px;
-            margin: 15px;
+            margin: 0 15px 15px 15px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
             border: 1px solid #333;
         }
-        /* Editable Title Input */
         .exercise-title-input {
             width: 100%;
             background: transparent;
@@ -76,15 +71,21 @@
             padding-bottom: 5px;
             outline: none;
         }
-        .exercise-title-input:focus {
-            border-bottom: 2px solid var(--secondary);
+        .exercise-title-input:focus { border-bottom: 2px solid var(--secondary); color: var(--secondary); }
+        
+        .smart-coach {
+            background-color: rgba(3, 218, 198, 0.1);
+            border: 1px solid var(--secondary);
             color: var(--secondary);
-        }
-        .input-group {
-            display: flex;
-            gap: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
             margin-bottom: 15px;
+            display: none; 
+            line-height: 1.4;
         }
+        
+        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
         .input-group input {
             flex: 1;
             padding: 10px;
@@ -94,109 +95,40 @@
             border-radius: 5px;
             font-size: 14px;
         }
-        /* Sets Controls */
-        .set-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .set-controls span {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-        .set-btn {
-            background-color: #333;
-            border: none;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .set-btn.add {
-            background-color: #2e7d32;
-        }
-        .set-btn.remove {
-            background-color: #c62828;
-        }
-        .sets-container {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        
+        .set-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .set-controls span { font-size: 14px; color: var(--text-muted); }
+        .set-btn { background-color: #333; border: none; color: white; padding: 5px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .set-btn.add { background-color: #2e7d32; }
+        .set-btn.remove { background-color: #c62828; }
+        
+        .sets-container { display: flex; gap: 10px; flex-wrap: wrap; }
         .set-checkbox {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: #333;
-            border-radius: 5px;
-            cursor: pointer;
-            user-select: none;
-            font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; background-color: #333;
+            border-radius: 5px; cursor: pointer; user-select: none; font-weight: bold;
         }
-        .set-checkbox.checked {
-            background-color: var(--primary);
-            color: var(--bg-color);
-        }
+        .set-checkbox.checked { background-color: var(--primary); color: var(--bg-color); }
+        
         .log-btn {
-            width: calc(100% - 30px);
-            margin: 0 15px 20px 15px;
-            padding: 15px;
-            background-color: var(--primary);
-            color: var(--bg-color);
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
+            width: calc(100% - 30px); margin: 10px 15px 20px 15px; padding: 15px;
+            background-color: var(--primary); color: var(--bg-color); border: none;
+            border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer;
         }
-        .top-nav {
-            display: flex;
-            background-color: #1a1a1a;
-            overflow-x: auto;
-            padding: 10px 15px;
-            gap: 10px;
-        }
-        .top-nav button {
-            background-color: #333;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-        .top-nav button.active {
-            background-color: var(--primary);
-            color: var(--bg-color);
-        }
+        
+        .top-nav { display: flex; background-color: #1a1a1a; overflow-x: auto; padding: 10px 15px; gap: 10px; }
+        .top-nav button { background-color: #333; color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; }
+        .top-nav button.active { background-color: var(--primary); color: var(--bg-color); }
+        
         nav.bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            background-color: var(--card-bg);
-            display: flex;
-            justify-content: space-around;
-            padding: 15px 0;
-            border-top: 1px solid #333;
+            position: fixed; bottom: 0; width: 100%; background-color: var(--card-bg);
+            display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #333;
         }
         .nav-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 14px;
-            cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
+            background: none; border: none; color: var(--text-muted); font-size: 14px;
+            cursor: pointer; font-weight: bold; display: flex; flex-direction: column; align-items: center; gap: 4px;
         }
-        .nav-btn.active {
-            color: var(--primary);
-        }
+        .nav-btn.active { color: var(--primary); }
     </style>
 </head>
 <body>
@@ -206,7 +138,6 @@
     <datalist id="exercise-list">
         <option value="Barbell Hip Thrusts">
         <option value="Landmine Squats">
-        <option value="Barbell Deadlifts">
         <option value="Leg Extensions">
         <option value="Standing Leg Curls">
         <option value="Barbell Bench Press">
@@ -215,15 +146,10 @@
         <option value="EZ Bar Front Raises">
         <option value="EZ Bar Curls">
         <option value="EZ Bar Skull Crushers">
-        <option value="The Hundred">
         <option value="Supine Arm Pulls">
-        <option value="Supine Flyes">
         <option value="Kneeling Ab Crunches">
-        <option value="Long Stretch / Plank">
         <option value="Footwork">
         <option value="Single-Leg Press">
-        <option value="Feet in Straps">
-        <option value="Eve's Lunge & Mermaid Stretch">
     </datalist>
 
     <div id="workouts-view" class="main-view active">
@@ -237,18 +163,23 @@
         <div id="day1" class="day-container active">
             <h2>Mon: Heavy Lower</h2>
             
+            <div class="warmup-card">
+                <h3>🔥 Warm-Up</h3>
+                1. <strong>Core:</strong> 2 sets of 20-second planks.<br>
+                2. <strong>Hips:</strong> 10 deep bodyweight squats (pry hips open).<br>
+                3. <strong>Prep:</strong> 1 set of 10 squats using the empty barbell in the corner landmine.
+            </div>
+
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Hip Thrusts">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Hip Thrusts" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="number" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
+                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
                     <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
                 <div class="sets-container" onclick="toggleSet(event)">
                     <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
@@ -256,17 +187,15 @@
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Landmine Squats">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Landmine Squats" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="number" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
+                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
                     <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
                 <div class="sets-container" onclick="toggleSet(event)">
                     <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
@@ -274,17 +203,31 @@
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Leg Extensions">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Leg Extensions" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="number" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
+                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
                     <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container" onclick="toggleSet(event)">
+                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Standing Leg Curls" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="input-group">
+                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="number" class="ex-reps" placeholder="Reps">
+                </div>
+                <div class="set-controls">
+                    <span>Track Sets:</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
                 <div class="sets-container" onclick="toggleSet(event)">
                     <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
@@ -297,18 +240,23 @@
         <div id="day2" class="day-container">
             <h2>Wed: Reformer Core</h2>
             
+            <div class="warmup-card">
+                <h3>🔥 Warm-Up</h3>
+                1. <strong>Spine:</strong> 5-8 slow pelvic curls/bridges on the mat.<br>
+                2. <strong>Heat:</strong> The Hundred (100 pumps) to fully wake up the core.<br>
+                3. <strong>Joints:</strong> 15 reps of light footwork to lubricate knees/hips.
+            </div>
+
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Supine Arm Pulls">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Supine Arm Pulls" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Springs (e.g. 2 Med)">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
+                    <input type="text" class="ex-weight" placeholder="Springs">
+                    <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
                     <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
                 <div class="sets-container" onclick="toggleSet(event)">
                     <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
@@ -316,17 +264,15 @@
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Kneeling Ab Crunches">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Kneeling Ab Crunches" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
                 <div class="input-group">
                     <input type="text" class="ex-weight" placeholder="Springs">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
+                    <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
                     <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
                 <div class="sets-container" onclick="toggleSet(event)">
                     <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
@@ -339,18 +285,23 @@
         <div id="day3" class="day-container">
             <h2>Fri: Heavy Upper</h2>
             
+            <div class="warmup-card">
+                <h3>🔥 Warm-Up</h3>
+                1. <strong>Shoulders:</strong> 20 forward/backward arm circles.<br>
+                2. <strong>Chest:</strong> 15 pushups (or kneeling pushups) to get blood flowing.<br>
+                3. <strong>Prep:</strong> 1 set of 15 bench presses with the empty iron barbell.
+            </div>
+
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bench Press">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bench Press" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="number" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
+                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
                     <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
                 <div class="sets-container" onclick="toggleSet(event)">
                     <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
@@ -358,17 +309,15 @@
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Lat Pulldowns">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Lat Pulldowns" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="number" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
+                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
                     <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
                 <div class="sets-container" onclick="toggleSet(event)">
                     <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
@@ -376,20 +325,50 @@
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bent-Over Rows">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bent-Over Rows" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="number" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
+                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
                     <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
                 <div class="sets-container" onclick="toggleSet(event)">
                     <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="EZ Bar Curls" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="input-group">
+                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="number" class="ex-reps" placeholder="Reps">
+                </div>
+                <div class="set-controls">
+                    <span>Track Sets:</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container" onclick="toggleSet(event)">
+                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="EZ Bar Skull Crushers" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="input-group">
+                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="number" class="ex-reps" placeholder="Reps">
+                </div>
+                <div class="set-controls">
+                    <span>Track Sets:</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container" onclick="toggleSet(event)">
+                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
                 </div>
             </div>
 
@@ -399,97 +378,20 @@
         <div id="day4" class="day-container">
             <h2>Sat: Reformer Legs</h2>
             
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Footwork">
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Springs">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
-                </div>
+            <div class="warmup-card">
+                <h3>🔥 Warm-Up</h3>
+                1. <strong>Activation:</strong> 15 bodyweight glute bridges on the floor.<br>
+                2. <strong>Stretch:</strong> Eve's Lunge (1 light spring) for 30s per leg.<br>
+                3. <strong>Prep:</strong> 15 reps of parallel footwork on a light spring.
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Single-Leg Press">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Footwork" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
                 <div class="input-group">
                     <input type="text" class="ex-weight" placeholder="Springs">
-                    <input type="number" class="ex-reps" placeholder="Target Reps">
+                    <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
                     <span>Track Sets:</span>
-                    <div>
-                        <button class="set-btn remove" onclick="removeSet(this)">-</button>
-                        <button class="set-btn add" onclick="addSet(this)">+</button>
-                    </div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
-                </div>
-            </div>
-
-            <button class="log-btn" onclick="saveWorkout('day4', 'Sat: Reformer Legs')">Save Workout Log</button>
-        </div>
-    </div>
-
-    <div id="history-view" class="main-view">
-        <h2>Workout Log</h2>
-        <div id="history-content">
-            </div>
-    </div>
-
-    <nav class="bottom-nav">
-        <button class="nav-btn active" onclick="switchMainView('workouts-view', this)">🏋️‍♂️<br>Workouts</button>
-        <button class="nav-btn" onclick="switchMainView('history-view', this); renderHistory();">📅<br>History</button>
-    </nav>
-
-    <script>
-        // Switch between Workouts and History
-        function switchMainView(viewId, btnElement) {
-            document.querySelectorAll('.main-view').forEach(el => el.classList.remove('active'));
-            document.getElementById(viewId).classList.add('active');
-            
-            document.querySelectorAll('.bottom-nav .nav-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-        }
-
-        // Switch between Mon, Wed, Fri, Sat
-        function showDay(dayId, btnElement) {
-            document.querySelectorAll('.day-container').forEach(el => el.classList.remove('active'));
-            document.getElementById(dayId).classList.add('active');
-            
-            document.querySelectorAll('.top-nav .day-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-        }
-
-        // Add a Set Checkbox dynamically
-        function addSet(btnElement) {
-            const setsContainer = btnElement.closest('.exercise-card').querySelector('.sets-container');
-            const currentSetsCount = setsContainer.querySelectorAll('.set-checkbox').length;
-            
-            const newSet = document.createElement('div');
-            newSet.className = 'set-checkbox';
-            newSet.textContent = currentSetsCount + 1;
-            
-            setsContainer.appendChild(newSet);
-        }
-
-        // Remove the last Set Checkbox dynamically
-        function removeSet(btnElement) {
-            const setsContainer = btnElement.closest('.exercise-card').querySelector('.sets-container');
-            const sets = setsContainer.querySelectorAll('.set-checkbox');
-            
-            if (sets.length > 0) {
-                setsContainer.removeChild(sets[sets.length - 1]);
-            }
-        }
-
-        // Toggle checkboxes
-        function toggle
+                    <div><button class="set-btn remove" o
