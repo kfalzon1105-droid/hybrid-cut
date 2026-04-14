@@ -399,7 +399,51 @@
 
                         <button class="log-btn" onclick="saveWorkout('day4', 'Sat: Reformer Legs')">Save Workout Log</button>
         </div>
+        <div id="day4" class="day-container">
+            <h2>Sat: Reformer Legs</h2>
+            
+            <div class="warmup-card">
+                <h3>🔥 Warm-Up</h3>
+                1. <strong>Activation:</strong> 15 glute bridges.<br>
+                2. <strong>Stretch:</strong> Eve's Lunge 30s per leg.<br>
+                3. <strong>Prep:</strong> 15 reps light footwork.
+            </div>
 
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Footwork" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="input-group">
+                    <input type="text" class="ex-weight" placeholder="Springs">
+                    <input type="number" class="ex-reps" placeholder="Reps">
+                </div>
+                <div class="set-controls">
+                    <span>Track Sets:</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container" onclick="toggleSet(event)">
+                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Single-Leg Press" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="input-group">
+                    <input type="text" class="ex-weight" placeholder="Springs">
+                    <input type="number" class="ex-reps" placeholder="Reps">
+                </div>
+                <div class="set-controls">
+                    <span>Track Sets:</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container" onclick="toggleSet(event)">
+                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
+                </div>
+            </div>
+
+            <button class="log-btn" onclick="saveWorkout('day4', 'Sat: Reformer Legs')">Save Workout Log</button>
+        </div>
+        
         <div id="day_sun" class="day-container">
             <h2>Sun: Active Recovery</h2>
             <div class="warmup-card">
