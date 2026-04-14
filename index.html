@@ -115,6 +115,12 @@
             background-color: var(--primary); color: var(--bg-color); border: none;
             border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer;
         }
+
+        .reset-btn {
+            width: calc(100% - 30px); margin: 10px 15px 20px 15px; padding: 15px;
+            background-color: transparent; color: var(--danger); border: 1px solid var(--danger);
+            border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer;
+        }
         
         .top-nav { display: flex; background-color: #1a1a1a; overflow-x: auto; padding: 10px 15px; gap: 10px; white-space: nowrap; }
         .top-nav button { background-color: #333; color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; flex-shrink: 0; }
@@ -136,20 +142,20 @@
     <header>Hybrid Cut Protocol</header>
 
     <datalist id="exercise-list">
-        <option value="Barbell Hip Thrusts">
-        <option value="Landmine Squats">
-        <option value="Leg Extensions">
-        <option value="Standing Leg Curls">
-        <option value="Barbell Bench Press">
-        <option value="Lat Pulldowns">
-        <option value="Barbell Bent-Over Rows">
-        <option value="EZ Bar Front Raises">
-        <option value="EZ Bar Curls">
-        <option value="EZ Bar Skull Crushers">
-        <option value="Supine Arm Pulls">
-        <option value="Kneeling Ab Crunches">
-        <option value="Footwork">
-        <option value="Single-Leg Press">
+        <option value="Barbell Hip Thrusts"></option>
+        <option value="Landmine Squats"></option>
+        <option value="Leg Extensions"></option>
+        <option value="Standing Leg Curls"></option>
+        <option value="Barbell Bench Press"></option>
+        <option value="Lat Pulldowns"></option>
+        <option value="Barbell Bent-Over Rows"></option>
+        <option value="EZ Bar Front Raises"></option>
+        <option value="EZ Bar Curls"></option>
+        <option value="EZ Bar Skull Crushers"></option>
+        <option value="Supine Arm Pulls"></option>
+        <option value="Kneeling Ab Crunches"></option>
+        <option value="Footwork"></option>
+        <option value="Single-Leg Press"></option>
     </datalist>
 
     <div id="workouts-view" class="main-view active">
@@ -169,8 +175,8 @@
             <div class="warmup-card">
                 <h3>🔥 Warm-Up</h3>
                 1. <strong>Core:</strong> 2 sets of 20-second planks.<br>
-                2. <strong>Hips:</strong> 10 deep bodyweight squats (pry hips open).<br>
-                3. <strong>Prep:</strong> 1 set of 10 squats using the empty barbell in the corner landmine.
+                2. <strong>Hips:</strong> 10 deep bodyweight squats.<br>
+                3. <strong>Prep:</strong> 1 set of 10 empty barbell squats.
             </div>
 
             <div class="exercise-card">
@@ -253,9 +259,9 @@
             
             <div class="warmup-card">
                 <h3>🔥 Warm-Up</h3>
-                1. <strong>Spine:</strong> 5-8 slow pelvic curls/bridges on the mat.<br>
-                2. <strong>Heat:</strong> The Hundred (100 pumps) to fully wake up the core.<br>
-                3. <strong>Joints:</strong> 15 reps of light footwork to lubricate knees/hips.
+                1. <strong>Spine:</strong> 5-8 slow pelvic curls/bridges.<br>
+                2. <strong>Heat:</strong> The Hundred (100 pumps).<br>
+                3. <strong>Joints:</strong> 15 reps light footwork.
             </div>
 
             <div class="exercise-card">
@@ -306,9 +312,9 @@
             
             <div class="warmup-card">
                 <h3>🔥 Warm-Up</h3>
-                1. <strong>Shoulders:</strong> 20 forward/backward arm circles.<br>
-                2. <strong>Chest:</strong> 15 pushups (or kneeling pushups) to get blood flowing.<br>
-                3. <strong>Prep:</strong> 1 set of 15 bench presses with the empty iron barbell.
+                1. <strong>Shoulders:</strong> 20 arm circles.<br>
+                2. <strong>Chest:</strong> 15 pushups.<br>
+                3. <strong>Prep:</strong> 1 set 15 empty barbell presses.
             </div>
 
             <div class="exercise-card">
@@ -391,12 +397,252 @@
                 </div>
             </div>
 
-            <button class="log-btn" onclick="saveWorkout('day3', 'Fri: Heavy Upper')">Save Workout Log</button>
+                        <button class="log-btn" onclick="saveWorkout('day4', 'Sat: Reformer Legs')">Save Workout Log</button>
         </div>
 
-        <div id="day4" class="day-container">
-            <h2>Sat: Reformer Legs</h2>
-            
+        <div id="day_sun" class="day-container">
+            <h2>Sun: Active Recovery</h2>
             <div class="warmup-card">
-                <h3>🔥 Warm-Up</h3>
-       
+                <h3>Rest Day</h3>
+                Prep for the week ahead. Hydrate, eat well, and rest up.
+            </div>
+        </div>
+    </div>
+
+    <div id="history-view" class="main-view">
+        <h2>Workout Log</h2>
+        <div id="history-content"></div>
+        <button class="reset-btn" onclick="hardResetData()">⚠️ Hard Reset All Data</button>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="switchMainView('workouts-view', this)">🏋️‍♂️<br>Workouts</button>
+        <button class="nav-btn" onclick="switchMainView('history-view', this); renderHistory();">📅<br>History</button>
+    </nav>
+
+    <script>
+        // Bulletproof Helper Functions
+        function getSafeHistory() {
+            try {
+                let data = localStorage.getItem('hybridWorkoutHistory');
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                console.error("Corrupted local storage detected. Resetting to empty array.", e);
+                return [];
+            }
+        }
+
+        // Baseline Recommendations
+        const exerciseBaselines = {
+            "Barbell Hip Thrusts": { sets: 4, reps: "10", weight: "95" },
+            "Landmine Squats": { sets: 4, reps: "10", weight: "45" },
+            "Leg Extensions": { sets: 3, reps: "12", weight: "40" },
+            "Standing Leg Curls": { sets: 3, reps: "12", weight: "30" },
+            "Barbell Bench Press": { sets: 4, reps: "10", weight: "95" },
+            "Lat Pulldowns": { sets: 4, reps: "10", weight: "80" },
+            "Barbell Bent-Over Rows": { sets: 4, reps: "10", weight: "95" },
+            "EZ Bar Front Raises": { sets: 3, reps: "12", weight: "30" },
+            "EZ Bar Curls": { sets: 3, reps: "10", weight: "40" },
+            "EZ Bar Skull Crushers": { sets: 3, reps: "10", weight: "40" },
+            "Supine Arm Pulls": { sets: 3, reps: "15", weight: "2 Med" },
+            "Kneeling Ab Crunches": { sets: 3, reps: "20", weight: "1 Med" },
+            "Footwork": { sets: 3, reps: "15", weight: "3 Heavy" },
+            "Single-Leg Press": { sets: 3, reps: "10", weight: "2 Heavy" }
+        };
+
+        // Navigation
+        window.switchMainView = function(viewId, btnElement) {
+            try {
+                document.querySelectorAll('.main-view').forEach(el => el.classList.remove('active'));
+                document.getElementById(viewId).classList.add('active');
+                document.querySelectorAll('.bottom-nav .nav-btn').forEach(btn => btn.classList.remove('active'));
+                btnElement.classList.add('active');
+            } catch(e) { console.error(e); }
+        }
+
+        window.showDay = function(dayId, btnElement) {
+            try {
+                document.querySelectorAll('.day-container').forEach(el => el.classList.remove('active'));
+                const activeDay = document.getElementById(dayId);
+                activeDay.classList.add('active');
+                
+                document.querySelectorAll('.top-nav .day-btn').forEach(btn => btn.classList.remove('active'));
+                btnElement.classList.add('active');
+
+                activeDay.querySelectorAll('.exercise-title-input').forEach(input => {
+                    updateSmartCoach(input);
+                });
+            } catch(e) { console.error(e); }
+        }
+
+        // Smart Coach Engine
+        window.updateSmartCoach = function(inputElement) {
+            try {
+                const card = inputElement.closest('.exercise-card');
+                if(!card) return;
+                
+                const coachDiv = card.querySelector('.smart-coach');
+                const exerciseName = inputElement.value.trim();
+                const history = getSafeHistory();
+                
+                let lastSession = null;
+                for (let i = 0; i < history.length; i++) {
+                    const found = history[i].exercises.find(ex => ex.title === exerciseName);
+                    if (found) { lastSession = found; break; }
+                }
+
+                const weightInput = card.querySelector('.ex-weight');
+                const repsInput = card.querySelector('.ex-reps');
+
+                if (lastSession && lastSession.completedSets > 0) {
+                    let weightStr = lastSession.weight || "";
+                    let numWeight = parseFloat(weightStr);
+                    let isIron = weightStr.includes('lbs') || !isNaN(numWeight);
+                    
+                    if (isIron && !isNaN(numWeight)) {
+                        let nextWeight = numWeight + 5; 
+                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: ${lastSession.completedSets} sets of ${numWeight} lbs. <strong>Target today: ${nextWeight} lbs</strong>.`;
+                        if(weightInput) weightInput.value = nextWeight;
+                    } else {
+                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: [ ${weightStr} ] for ${lastSession.completedSets} sets. Try to add 2 reps per set today!`;
+                        if(weightInput) weightInput.value = String(weightStr).replace('Springs', '').trim();
+                    }
+                    
+                    let repVal = lastSession.reps ? String(lastSession.reps).replace('reps', '').trim() : '';
+                    if(repsInput) repsInput.value = repVal;
+                    coachDiv.style.display = 'block';
+
+                } else {
+                    const baseline = exerciseBaselines[exerciseName];
+                    if (baseline) {
+                        let isIron = !isNaN(parseFloat(baseline.weight));
+                        coachDiv.innerHTML = `<strong>🎯 Target:</strong> Start with ${baseline.sets} sets of ${baseline.reps} reps at <strong>${baseline.weight} ${isIron ? 'lbs' : 'Springs'}</strong>.`;
+                        coachDiv.style.display = 'block';
+                        
+                        if(weightInput) weightInput.value = baseline.weight;
+                        if(repsInput) repsInput.value = baseline.reps;
+                    } else {
+                        coachDiv.style.display = 'none';
+                    }
+                }
+            } catch(e) { console.error("Smart Coach Error:", e); }
+        }
+
+        // Set Controls
+        window.addSet = function(btnElement) {
+            try {
+                const setsContainer = btnElement.closest('.exercise-card').querySelector('.sets-container');
+                const currentSetsCount = setsContainer.querySelectorAll('.set-checkbox').length;
+                const newSet = document.createElement('div');
+                newSet.className = 'set-checkbox';
+                newSet.textContent = currentSetsCount + 1;
+                setsContainer.appendChild(newSet);
+            } catch(e) { console.error(e); }
+        }
+
+        window.removeSet = function(btnElement) {
+            try {
+                const setsContainer = btnElement.closest('.exercise-card').querySelector('.sets-container');
+                const sets = setsContainer.querySelectorAll('.set-checkbox');
+                if (sets.length > 0) setsContainer.removeChild(sets[sets.length - 1]);
+            } catch(e) { console.error(e); }
+        }
+
+        window.toggleSet = function(event) {
+            try {
+                if (event.target.classList.contains('set-checkbox')) {
+                    event.target.classList.toggle('checked');
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        // Data Saving
+        window.saveWorkout = function(containerId, dayName) {
+            try {
+                const container = document.getElementById(containerId);
+                const cards = container.querySelectorAll('.exercise-card');
+                const exercises = [];
+
+                cards.forEach(card => {
+                    const title = card.querySelector('.exercise-title-input').value.trim() || 'Unknown';
+                    let weight = card.querySelector('.ex-weight').value.trim();
+                    const reps = card.querySelector('.ex-reps').value.trim();
+                    const checkedSets = card.querySelectorAll('.set-checkbox.checked').length;
+
+                    if (weight !== '' && !isNaN(weight)) weight += ' lbs';
+                    if (weight || reps || checkedSets > 0) {
+                        exercises.push({ title, weight, reps, completedSets: checkedSets });
+                    }
+                });
+
+                if (exercises.length === 0) {
+                    alert("Enter data or check off sets before saving!");
+                    return;
+                }
+
+                const history = getSafeHistory();
+                const now = new Date();
+                const dateStr = now.toLocaleDateString() + ' @ ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+                history.unshift({ date: dateStr, dayName: dayName, exercises: exercises });
+                localStorage.setItem('hybridWorkoutHistory', JSON.stringify(history));
+
+                alert("Workout Logged! Smart Coach is updated for next time.");
+
+                container.querySelectorAll('.set-checkbox').forEach(cb => cb.classList.remove('checked'));
+                container.querySelectorAll('.exercise-title-input').forEach(input => updateSmartCoach(input));
+            } catch(e) { console.error(e); alert("Error saving data."); }
+        }
+
+        window.renderHistory = function() {
+            try {
+                const container = document.getElementById('history-content');
+                const history = getSafeHistory();
+
+                if (history.length === 0) {
+                    container.innerHTML = '<div class="exercise-card"><div style="color:white;">No workouts logged yet!</div></div>';
+                    return;
+                }
+
+                let html = '';
+                history.forEach(entry => {
+                    html += `<div class="exercise-card">
+                                <div style="color: var(--primary); font-weight: bold; font-size: 18px;">${entry.dayName}</div>
+                                <div style="font-size: 12px; margin-bottom: 10px; color: var(--text-muted);">${entry.date}</div>`;
+                    
+                    entry.exercises.forEach(ex => {
+                        const w = ex.weight ? `${ex.weight}` : '-';
+                        const r = ex.reps ? `${ex.reps} reps` : '-';
+                        const s = ex.completedSets ? `${ex.completedSets} sets done` : '0 sets done';
+                        
+                        html += `<div style="color: #fff; margin-bottom: 8px; border-bottom: 1px solid #333; padding-bottom: 4px;">
+                                    <strong>${ex.title}</strong><br>
+                                    <span style="color: var(--secondary)">${w} | ${r} | ${s}</span>
+                                 </div>`;
+                    });
+                    html += `</div>`;
+                });
+                container.innerHTML = html;
+            } catch(e) { console.error(e); }
+        }
+
+        window.hardResetData = function() {
+            if(confirm("Are you sure? This will delete all your workout history forever.")) {
+                localStorage.removeItem('hybridWorkoutHistory');
+                alert("Data erased. App is completely reset.");
+                window.location.reload();
+            }
+        }
+
+        // Initialize Safely
+        window.onload = () => {
+            try {
+                const day1 = document.getElementById('day1');
+                if(day1) {
+                    day1.querySelectorAll('.exercise-title-input').forEach(input => updateSmartCoach(input));
+                }
+            } catch(e) { console.error("Init Error:", e); }
+        };
+    </script>
+</body>
+</html>
