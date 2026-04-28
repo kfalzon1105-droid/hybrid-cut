@@ -86,7 +86,7 @@
         }
         
         .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
-        .input-group input {
+        .input-group input, .input-group select {
             flex: 1;
             padding: 10px;
             background-color: #333;
@@ -94,6 +94,7 @@
             color: white;
             border-radius: 5px;
             font-size: 14px;
+            outline: none;
         }
         
         .set-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
@@ -174,17 +175,21 @@
             <h2>Mon: Heavy Lower</h2>
             
             <div class="warmup-card">
-                <h3>🔥 Warm-Up</h3>
-                1. <strong>Core:</strong> 2 sets of 20-second planks.<br>
-                2. <strong>Hips:</strong> 10 deep bodyweight squats.<br>
-                3. <strong>Prep:</strong> 1 set of 10 empty barbell squats.
+                <h3>🔥 Rehab Warm-Up (10–15 mins)</h3>
+                <em>Prioritize loading RIGHT hip and decompressing LEFT side. Keep reps controlled; no swinging.</em><br><br>
+                <strong>1. Single-Leg Bridge (RIGHT bias):</strong> 8–10 reps x 2–3 sets. Start double-leg, progress to right single-leg. Cue: don't rotate pelvis, drive through heel. <em>(Rebuilds load tolerance in surgical hip)</em><br><br>
+                <strong>2. Side-Lying Hip Abduction (RIGHT):</strong> 12–15 reps x 2 sets. Keep pelvis stacked, no hiking. <em>(Glute medius activation to stop compensation + back pain)</em><br><br>
+                <strong>3. Partial Reverse Lunge:</strong> 3 sets of 10 reps. Progress into full lunge over time.<br><br>
+                <strong>4. Right Hip Flexor Stretch:</strong> 30–45 sec x 2 sets. <em>(Reduces anterior tilt + lumbar overwork)</em><br><br>
+                <strong>5. LEFT Side Bend Stretch:</strong> 30 sec x 2 sets. <em>(Targets the overused side)</em><br><br>
+                <strong>6. Figure-4 / Piriformis Stretch:</strong> Both sides, 30–45 sec x 2 sets.
             </div>
 
             <div class="exercise-card">
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Hip Thrusts" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -200,7 +205,7 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Landmine Squats" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -216,7 +221,7 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Leg Extensions" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -232,7 +237,7 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Standing Leg Curls" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -272,7 +277,13 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Supine Arm Pulls" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Springs">
+                    <select class="ex-weight">
+                        <option value="Light">Light</option>
+                        <option value="Light/Medium">Light/Medium</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Medium/Heavy">Medium/Heavy</option>
+                        <option value="Heavy">Heavy</option>
+                    </select>
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -288,7 +299,13 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Kneeling Ab Crunches" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Springs">
+                    <select class="ex-weight">
+                        <option value="Light">Light</option>
+                        <option value="Light/Medium">Light/Medium</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Medium/Heavy">Medium/Heavy</option>
+                        <option value="Heavy">Heavy</option>
+                    </select>
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -304,7 +321,13 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Seated Bicep Curls" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Springs">
+                    <select class="ex-weight">
+                        <option value="Light">Light</option>
+                        <option value="Light/Medium">Light/Medium</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Medium/Heavy">Medium/Heavy</option>
+                        <option value="Heavy">Heavy</option>
+                    </select>
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -331,17 +354,21 @@
             <h2>Fri: Heavy Upper</h2>
             
             <div class="warmup-card">
-                <h3>🔥 Warm-Up</h3>
-                1. <strong>Shoulders:</strong> 20 arm circles.<br>
-                2. <strong>Chest:</strong> 15 pushups.<br>
-                3. <strong>Prep:</strong> 1 set 15 empty barbell presses.
+                <h3>🔥 Rehab Warm-Up (10–15 mins)</h3>
+                <em>Prioritize loading RIGHT hip and decompressing LEFT side. Keep reps controlled; no swinging.</em><br><br>
+                <strong>1. Single-Leg Bridge (RIGHT bias):</strong> 8–10 reps x 2–3 sets. Start double-leg, progress to right single-leg. Cue: don't rotate pelvis, drive through heel. <em>(Rebuilds load tolerance in surgical hip)</em><br><br>
+                <strong>2. Side-Lying Hip Abduction (RIGHT):</strong> 12–15 reps x 2 sets. Keep pelvis stacked, no hiking. <em>(Glute medius activation to stop compensation + back pain)</em><br><br>
+                <strong>3. Partial Reverse Lunge:</strong> 3 sets of 10 reps. Progress into full lunge over time.<br><br>
+                <strong>4. Right Hip Flexor Stretch:</strong> 30–45 sec x 2 sets. <em>(Reduces anterior tilt + lumbar overwork)</em><br><br>
+                <strong>5. LEFT Side Bend Stretch:</strong> 30 sec x 2 sets. <em>(Targets the overused side)</em><br><br>
+                <strong>6. Figure-4 / Piriformis Stretch:</strong> Both sides, 30–45 sec x 2 sets.
             </div>
 
             <div class="exercise-card">
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bench Press" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -357,7 +384,7 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Lat Pulldowns" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -373,7 +400,7 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bent-Over Rows" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -389,7 +416,7 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="EZ Bar Curls" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -405,7 +432,7 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="EZ Bar Skull Crushers" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight">
+                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -437,7 +464,13 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Footwork" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Springs">
+                    <select class="ex-weight">
+                        <option value="Light">Light</option>
+                        <option value="Light/Medium">Light/Medium</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Medium/Heavy">Medium/Heavy</option>
+                        <option value="Heavy">Heavy</option>
+                    </select>
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -453,7 +486,13 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Single-Leg Press" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Springs">
+                    <select class="ex-weight">
+                        <option value="Light">Light</option>
+                        <option value="Light/Medium">Light/Medium</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Medium/Heavy">Medium/Heavy</option>
+                        <option value="Heavy">Heavy</option>
+                    </select>
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -469,7 +508,13 @@
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Seated Bicep Curls" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Springs">
+                    <select class="ex-weight">
+                        <option value="Light">Light</option>
+                        <option value="Light/Medium">Light/Medium</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Medium/Heavy">Medium/Heavy</option>
+                        <option value="Heavy">Heavy</option>
+                    </select>
                     <input type="number" class="ex-reps" placeholder="Reps">
                 </div>
                 <div class="set-controls">
@@ -528,10 +573,10 @@
             "EZ Bar Front Raises": { sets: 3, reps: "12", weight: "30" },
             "EZ Bar Curls": { sets: 3, reps: "10", weight: "40" },
             "EZ Bar Skull Crushers": { sets: 3, reps: "10", weight: "40" },
-            "Supine Arm Pulls": { sets: 3, reps: "15", weight: "2 Med" },
-            "Kneeling Ab Crunches": { sets: 3, reps: "20", weight: "1 Med" },
-            "Footwork": { sets: 3, reps: "15", weight: "3 Heavy" },
-            "Single-Leg Press": { sets: 3, reps: "10", weight: "2 Heavy" },
+            "Supine Arm Pulls": { sets: 3, reps: "15", weight: "Light/Medium" },
+            "Kneeling Ab Crunches": { sets: 3, reps: "20", weight: "Medium" },
+            "Footwork": { sets: 3, reps: "15", weight: "Heavy" },
+            "Single-Leg Press": { sets: 3, reps: "10", weight: "Medium/Heavy" },
             "Seated Bicep Curls": { sets: 3, reps: "100", weight: "Light" }
         };
 
@@ -589,8 +634,8 @@
                         coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: ${lastSession.completedSets} sets of ${numWeight} lbs. <strong>Target today: ${nextWeight} lbs</strong>.`;
                         if(weightInput) weightInput.value = nextWeight;
                     } else {
-                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: [ ${weightStr} ] for ${lastSession.completedSets} sets. Try to add 2 reps per set today!`;
-                        if(weightInput) weightInput.value = String(weightStr).replace('Springs', '').trim();
+                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: [ ${weightStr} ] for ${lastSession.completedSets} sets. Try to add 2 reps or bump up the tension!`;
+                        if(weightInput) weightInput.value = weightStr;
                     }
                     
                     let repVal = lastSession.reps ? String(lastSession.reps).replace('reps', '').trim() : '';
@@ -601,7 +646,7 @@
                     const baseline = exerciseBaselines[exerciseName];
                     if (baseline) {
                         let isIron = !isNaN(parseFloat(baseline.weight));
-                        coachDiv.innerHTML = `<strong>🎯 Target:</strong> Start with ${baseline.sets} sets of ${baseline.reps} reps at <strong>${baseline.weight} ${isIron ? 'lbs' : 'Springs'}</strong>.`;
+                        coachDiv.innerHTML = `<strong>🎯 Target:</strong> Start with ${baseline.sets} sets of ${baseline.reps} reps at <strong>${baseline.weight} ${isIron ? 'lbs' : 'tension'}</strong>.`;
                         coachDiv.style.display = 'block';
                         
                         if(weightInput) weightInput.value = baseline.weight;
