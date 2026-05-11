@@ -85,8 +85,16 @@
             line-height: 1.4;
         }
         
-        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
-        .input-group input, .input-group select {
+        .set-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .set-controls span { font-size: 14px; color: var(--text-muted); font-weight: bold; }
+        .set-btn { background-color: #333; border: none; color: white; padding: 5px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .set-btn.add { background-color: #2e7d32; }
+        .set-btn.remove { background-color: #c62828; }
+        
+        .sets-container { display: flex; flex-direction: column; gap: 8px; }
+        .set-row { display: flex; align-items: center; gap: 8px; }
+        
+        .set-row input, .set-row select {
             flex: 1;
             padding: 10px;
             background-color: #333;
@@ -95,19 +103,13 @@
             border-radius: 5px;
             font-size: 14px;
             outline: none;
+            min-width: 0; 
         }
-        
-        .set-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .set-controls span { font-size: 14px; color: var(--text-muted); }
-        .set-btn { background-color: #333; border: none; color: white; padding: 5px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; }
-        .set-btn.add { background-color: #2e7d32; }
-        .set-btn.remove { background-color: #c62828; }
-        
-        .sets-container { display: flex; gap: 10px; flex-wrap: wrap; }
+
         .set-checkbox {
             display: flex; align-items: center; justify-content: center;
-            width: 40px; height: 40px; background-color: #333;
-            border-radius: 5px; cursor: pointer; user-select: none; font-weight: bold;
+            width: 40px; height: 40px; background-color: #444;
+            border-radius: 5px; cursor: pointer; user-select: none; font-weight: bold; flex-shrink: 0;
         }
         .set-checkbox.checked { background-color: var(--primary); color: var(--bg-color); }
         
@@ -161,383 +163,314 @@
     </datalist>
 
     <div id="workouts-view" class="main-view active">
+        <!-- 7-Day Navigation -->
         <div class="top-nav">
-            <button class="day-btn active" onclick="showDay('day1', this)">Mon</button>
+            <button class="day-btn active" onclick="showDay('day_mon', this)">Mon</button>
             <button class="day-btn" onclick="showDay('day_tue', this)">Tue</button>
-            <button class="day-btn" onclick="showDay('day2', this)">Wed</button>
+            <button class="day-btn" onclick="showDay('day_wed', this)">Wed</button>
             <button class="day-btn" onclick="showDay('day_thu', this)">Thu</button>
-            <button class="day-btn" onclick="showDay('day3', this)">Fri</button>
-            <button class="day-btn" onclick="showDay('day4', this)">Sat</button>
+            <button class="day-btn" onclick="showDay('day_fri', this)">Fri</button>
+            <button class="day-btn" onclick="showDay('day_sat', this)">Sat</button>
             <button class="day-btn" onclick="showDay('day_sun', this)">Sun</button>
         </div>
 
-        <div id="day1" class="day-container active">
-            <h2>Mon: Heavy Lower</h2>
-            
-            <div class="warmup-card">
-                <h3>🔥 Rehab Warm-Up (10–15 mins)</h3>
-                <em>Prioritize loading RIGHT hip and decompressing LEFT side. Keep reps controlled; no swinging.</em><br><br>
-                <strong>1. Single-Leg Bridge (RIGHT bias):</strong> 8–10 reps x 2–3 sets. Start double-leg, progress to right single-leg. Cue: don't rotate pelvis, drive through heel. <em>(Rebuilds load tolerance in surgical hip)</em><br><br>
-                <strong>2. Side-Lying Hip Abduction (RIGHT):</strong> 12–15 reps x 2 sets. Keep pelvis stacked, no hiking. <em>(Glute medius activation to stop compensation + back pain)</em><br><br>
-                <strong>3. Partial Reverse Lunge:</strong> 3 sets of 10 reps. Progress into full lunge over time.<br><br>
-                <strong>4. Right Hip Flexor Stretch:</strong> 30–45 sec x 2 sets. <em>(Reduces anterior tilt + lumbar overwork)</em><br><br>
-                <strong>5. LEFT Side Bend Stretch:</strong> 30 sec x 2 sets. <em>(Targets the overused side)</em><br><br>
-                <strong>6. Figure-4 / Piriformis Stretch:</strong> Both sides, 30–45 sec x 2 sets.
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Hip Thrusts" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
-                </div>
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Landmine Squats" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
-                </div>
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Leg Extensions" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
-                </div>
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Standing Leg Curls" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
-                </div>
-            </div>
-
-            <button class="log-btn" onclick="saveWorkout('day1', 'Mon: Heavy Lower')">Save Workout Log</button>
-        </div>
-
-        <div id="day_tue" class="day-container">
-            <h2>Tue: Active Recovery</h2>
-            <div class="warmup-card">
-                <h3>Rest Day</h3>
-                Use today to recover. Light stretching, a walk, or complete rest. Let the muscles rebuild.
-            </div>
-        </div>
-
-        <div id="day2" class="day-container">
-            <h2>Wed: Reformer Core</h2>
-            
+        <!-- MONDAY: REFORMER LEGS -->
+        <div id="day_mon" class="day-container active">
+            <h2>Mon: Reformer Legs</h2>
             <div class="warmup-card">
                 <h3>🔥 Rehab & Alignment Warm-Up</h3>
-                <strong>1. Pelvic Tilts (Imprinting):</strong> Lie on carriage, feet on footbar. Exhale to gently press lower back into carriage; inhale to release. Massages the strained lumbar spine.<br><br>
-                <strong>2. Eve’s Lunge (Modified):</strong> Left foot on floor, surgical right knee on carriage. Gently push back to stretch right hip flexors (psoas) and relieve back strain.<br><br>
+                <strong>1. Pelvic Tilts (Imprinting):</strong> Lie on carriage, feet on footbar. Exhale to gently press lower back into carriage; inhale to release.<br><br>
+                <strong>2. Eve’s Lunge (Modified):</strong> Left foot on floor, surgical right knee on carriage. Gently push back to stretch right hip flexors.<br><br>
                 <strong>3. Mermaid Stretch:</strong> Sit sideways, reach overhead toward footbar. Targets the QL muscle to relieve hip-hiking.<br><br>
-                <strong>4. Footwork (Parallel Heels):</strong> Heels on footbar. Keep pelvis level and push with 50/50 pressure to stop the strong left side from taking over.<br><br>
-                <strong>5. Feet in Straps (Leg Circles):</strong> Gentle circles to lubricate the hip joint and find a neutral pelvis without gravity.<br><br>
-                <strong>6. Single-Leg Press:</strong> Right (surgical) foot on bar only. Forces right glute medius to engage to help stop the limp.
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Supine Arm Pulls" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <select class="ex-weight">
-                        <option value="Light">Light</option>
-                        <option value="Light/Medium">Light/Medium</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Medium/Heavy">Medium/Heavy</option>
-                        <option value="Heavy">Heavy</option>
-                    </select>
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
-                </div>
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Kneeling Ab Crunches" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <select class="ex-weight">
-                        <option value="Light">Light</option>
-                        <option value="Light/Medium">Light/Medium</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Medium/Heavy">Medium/Heavy</option>
-                        <option value="Heavy">Heavy</option>
-                    </select>
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
-                </div>
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Seated Bicep Curls" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <select class="ex-weight">
-                        <option value="Light">Light</option>
-                        <option value="Light/Medium">Light/Medium</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Medium/Heavy">Medium/Heavy</option>
-                        <option value="Heavy">Heavy</option>
-                    </select>
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
-                </div>
-            </div>
-
-            <button class="log-btn" onclick="saveWorkout('day2', 'Wed: Reformer Core')">Save Workout Log</button>
-        </div>
-
-        <div id="day_thu" class="day-container">
-            <h2>Thu: Active Recovery</h2>
-            <div class="warmup-card">
-                <h3>Rest Day</h3>
-                Use today to recover. Focus on joint mobility or enjoy a complete rest day.
-            </div>
-        </div>
-
-        <div id="day3" class="day-container">
-            <h2>Fri: Heavy Upper</h2>
-            
-            <div class="warmup-card">
-                <h3>🔥 Rehab Warm-Up (10–15 mins)</h3>
-                <em>Prioritize loading RIGHT hip and decompressing LEFT side. Keep reps controlled; no swinging.</em><br><br>
-                <strong>1. Single-Leg Bridge (RIGHT bias):</strong> 8–10 reps x 2–3 sets. Start double-leg, progress to right single-leg. Cue: don't rotate pelvis, drive through heel. <em>(Rebuilds load tolerance in surgical hip)</em><br><br>
-                <strong>2. Side-Lying Hip Abduction (RIGHT):</strong> 12–15 reps x 2 sets. Keep pelvis stacked, no hiking. <em>(Glute medius activation to stop compensation + back pain)</em><br><br>
-                <strong>3. Partial Reverse Lunge:</strong> 3 sets of 10 reps. Progress into full lunge over time.<br><br>
-                <strong>4. Right Hip Flexor Stretch:</strong> 30–45 sec x 2 sets. <em>(Reduces anterior tilt + lumbar overwork)</em><br><br>
-                <strong>5. LEFT Side Bend Stretch:</strong> 30 sec x 2 sets. <em>(Targets the overused side)</em><br><br>
-                <strong>6. Figure-4 / Piriformis Stretch:</strong> Both sides, 30–45 sec x 2 sets.
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bench Press" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
-                </div>
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Lat Pulldowns" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
-                </div>
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bent-Over Rows" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div><div class="set-checkbox">4</div>
-                </div>
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="EZ Bar Curls" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
-                </div>
-            </div>
-
-            <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="EZ Bar Skull Crushers" onchange="updateSmartCoach(this)">
-                <div class="smart-coach"></div>
-                <div class="input-group">
-                    <input type="text" class="ex-weight" placeholder="Weight (lbs)">
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
-                <div class="set-controls">
-                    <span>Track Sets:</span>
-                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
-                </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
-                </div>
-            </div>
-
-            <button class="log-btn" onclick="saveWorkout('day3', 'Fri: Heavy Upper')">Save Workout Log</button>
-        </div>
-
-        <div id="day4" class="day-container">
-            <h2>Sat: Reformer Legs</h2>
-            
-            <div class="warmup-card">
-                <h3>🔥 Rehab & Alignment Warm-Up</h3>
-                <strong>1. Pelvic Tilts (Imprinting):</strong> Lie on carriage, feet on footbar. Exhale to gently press lower back into carriage; inhale to release. Massages the strained lumbar spine.<br><br>
-                <strong>2. Eve’s Lunge (Modified):</strong> Left foot on floor, surgical right knee on carriage. Gently push back to stretch right hip flexors (psoas) and relieve back strain.<br><br>
-                <strong>3. Mermaid Stretch:</strong> Sit sideways, reach overhead toward footbar. Targets the QL muscle to relieve hip-hiking.<br><br>
-                <strong>4. Footwork (Parallel Heels):</strong> Heels on footbar. Keep pelvis level and push with 50/50 pressure to stop the strong left side from taking over.<br><br>
-                <strong>5. Feet in Straps (Leg Circles):</strong> Gentle circles to lubricate the hip joint and find a neutral pelvis without gravity.<br><br>
-                <strong>6. Single-Leg Press:</strong> Right (surgical) foot on bar only. Forces right glute medius to engage to help stop the limp.
+                <strong>4. Footwork (Parallel Heels):</strong> Heels on footbar. Keep pelvis level and push with 50/50 pressure.<br><br>
+                <strong>5. Feet in Straps (Leg Circles):</strong> Gentle circles to lubricate the hip joint and find a neutral pelvis.<br><br>
+                <strong>6. Single-Leg Press:</strong> Right (surgical) foot on bar only. Forces right glute medius to engage.
             </div>
 
             <div class="exercise-card">
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Footwork" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
-                <div class="input-group">
-                    <select class="ex-weight">
-                        <option value="Light">Light</option>
-                        <option value="Light/Medium">Light/Medium</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Medium/Heavy">Medium/Heavy</option>
-                        <option value="Heavy">Heavy</option>
-                    </select>
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
                 <div class="set-controls">
-                    <span>Track Sets:</span>
+                    <span>Log Sets (Check when done):</span>
                     <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
                 </div>
             </div>
 
             <div class="exercise-card">
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Single-Leg Press" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
-                <div class="input-group">
-                    <select class="ex-weight">
-                        <option value="Light">Light</option>
-                        <option value="Light/Medium">Light/Medium</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Medium/Heavy">Medium/Heavy</option>
-                        <option value="Heavy">Heavy</option>
-                    </select>
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
                 <div class="set-controls">
-                    <span>Track Sets:</span>
+                    <span>Log Sets (Check when done):</span>
                     <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
                 </div>
             </div>
 
             <div class="exercise-card">
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Seated Bicep Curls" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
-                <div class="input-group">
-                    <select class="ex-weight">
-                        <option value="Light">Light</option>
-                        <option value="Light/Medium">Light/Medium</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Medium/Heavy">Medium/Heavy</option>
-                        <option value="Heavy">Heavy</option>
-                    </select>
-                    <input type="number" class="ex-reps" placeholder="Reps">
-                </div>
                 <div class="set-controls">
-                    <span>Track Sets:</span>
+                    <span>Log Sets (Check when done):</span>
                     <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
-                <div class="sets-container" onclick="toggleSet(event)">
-                    <div class="set-checkbox">1</div><div class="set-checkbox">2</div><div class="set-checkbox">3</div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
                 </div>
             </div>
 
-            <button class="log-btn" onclick="saveWorkout('day4', 'Sat: Reformer Legs')">Save Workout Log</button>
+            <button class="log-btn" onclick="saveWorkout('day_mon', 'Mon: Reformer Legs')">Save Workout Log</button>
         </div>
 
+        <!-- TUESDAY: HEAVY UPPER -->
+        <div id="day_tue" class="day-container">
+            <h2>Tue: Heavy Upper</h2>
+            <div class="warmup-card">
+                <h3>🔥 Rehab Warm-Up (10–15 mins)</h3>
+                <em>Prioritize loading RIGHT hip and decompressing LEFT side.</em><br><br>
+                <strong>1. Single-Leg Bridge (RIGHT bias):</strong> 8–10 reps x 2–3 sets.<br>
+                <strong>2. Side-Lying Hip Abduction (RIGHT):</strong> 12–15 reps x 2 sets.<br>
+                <strong>3. Partial Reverse Lunge:</strong> 3 sets of 10 reps.<br>
+                <strong>4. Right Hip Flexor Stretch:</strong> 30–45 sec x 2 sets.<br>
+                <strong>5. LEFT Side Bend Stretch:</strong> 30 sec x 2 sets.<br>
+                <strong>6. Figure-4 / Piriformis Stretch:</strong> Both sides, 30–45 sec x 2 sets.
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bench Press" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">4</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Lat Pulldowns" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">4</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bent-Over Rows" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">4</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="EZ Bar Curls" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="EZ Bar Skull Crushers" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <button class="log-btn" onclick="saveWorkout('day_tue', 'Tue: Heavy Upper')">Save Workout Log</button>
+        </div>
+
+        <!-- WEDNESDAY: REFORMER CORE -->
+        <div id="day_wed" class="day-container">
+            <h2>Wed: Reformer Core</h2>
+            <div class="warmup-card">
+                <h3>🔥 Rehab & Alignment Warm-Up</h3>
+                <strong>1. Pelvic Tilts (Imprinting):</strong> Lie on carriage, feet on footbar.<br><br>
+                <strong>2. Eve’s Lunge (Modified):</strong> Left foot on floor, surgical right knee on carriage.<br><br>
+                <strong>3. Mermaid Stretch:</strong> Sit sideways, reach overhead toward footbar.<br><br>
+                <strong>4. Footwork (Parallel Heels):</strong> Heels on footbar. Keep pelvis level and push with 50/50 pressure.<br><br>
+                <strong>5. Feet in Straps (Leg Circles):</strong> Gentle circles to lubricate the hip joint.<br><br>
+                <strong>6. Single-Leg Press:</strong> Right (surgical) foot on bar only. 
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Supine Arm Pulls" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Kneeling Ab Crunches" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Seated Bicep Curls" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <button class="log-btn" onclick="saveWorkout('day_wed', 'Wed: Reformer Core')">Save Workout Log</button>
+        </div>
+
+        <!-- THURSDAY: HEAVY LOWER -->
+        <div id="day_thu" class="day-container">
+            <h2>Thu: Heavy Lower</h2>
+            <div class="warmup-card">
+                <h3>🔥 Rehab Warm-Up (10–15 mins)</h3>
+                <em>Prioritize loading RIGHT hip and decompressing LEFT side.</em><br><br>
+                <strong>1. Single-Leg Bridge (RIGHT bias):</strong> 8–10 reps x 2–3 sets.<br>
+                <strong>2. Side-Lying Hip Abduction (RIGHT):</strong> 12–15 reps x 2 sets.<br>
+                <strong>3. Partial Reverse Lunge:</strong> 3 sets of 10 reps.<br>
+                <strong>4. Right Hip Flexor Stretch:</strong> 30–45 sec x 2 sets.<br>
+                <strong>5. LEFT Side Bend Stretch:</strong> 30 sec x 2 sets.<br>
+                <strong>6. Figure-4 / Piriformis Stretch:</strong> Both sides, 30–45 sec x 2 sets.
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Hip Thrusts" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">4</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Landmine Squats" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">4</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Leg Extensions" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Standing Leg Curls" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <button class="log-btn" onclick="saveWorkout('day_thu', 'Thu: Heavy Lower')">Save Workout Log</button>
+        </div>
+
+        <!-- FRIDAY, SATURDAY, SUNDAY: REST DAYS -->
+        <div id="day_fri" class="day-container">
+            <h2>Fri: Active Recovery</h2>
+            <div class="warmup-card"><h3>Rest Day</h3>Use today to recover. Light stretching, a walk, or complete rest.</div>
+        </div>
+        <div id="day_sat" class="day-container">
+            <h2>Sat: Active Recovery</h2>
+            <div class="warmup-card"><h3>Rest Day</h3>Focus on joint mobility or enjoy a complete rest day.</div>
+        </div>
         <div id="day_sun" class="day-container">
             <h2>Sun: Active Recovery</h2>
-            <div class="warmup-card">
-                <h3>Rest Day</h3>
-                Prep for the week ahead. Hydrate, eat well, and rest up.
-            </div>
+            <div class="warmup-card"><h3>Rest Day</h3>Prep for the week ahead. Hydrate, eat well, and rest up.</div>
         </div>
     </div>
 
+    <!-- HISTORY VIEW -->
     <div id="history-view" class="main-view">
         <h2>Workout Log</h2>
         <div id="history-content"></div>
@@ -550,18 +483,17 @@
     </nav>
 
     <script>
-        // Bulletproof Helper Functions
+        // Data Storage Helper
         function getSafeHistory() {
             try {
                 let data = localStorage.getItem('hybridWorkoutHistory');
                 return data ? JSON.parse(data) : [];
             } catch (e) {
-                console.error("Corrupted local storage detected. Resetting to empty array.", e);
                 return [];
             }
         }
 
-        // Baseline Recommendations
+        // Baseline Targets
         const exerciseBaselines = {
             "Barbell Hip Thrusts": { sets: 4, reps: "10", weight: "95" },
             "Landmine Squats": { sets: 4, reps: "10", weight: "45" },
@@ -580,7 +512,7 @@
             "Seated Bicep Curls": { sets: 3, reps: "100", weight: "Light" }
         };
 
-        // Navigation
+        // Navigation UI
         window.switchMainView = function(viewId, btnElement) {
             try {
                 document.querySelectorAll('.main-view').forEach(el => el.classList.remove('active'));
@@ -605,7 +537,42 @@
             } catch(e) { console.error(e); }
         }
 
-        // Smart Coach Engine
+        // Dynamic Set Rows
+        window.addSet = function(btnElement) {
+            try {
+                const setsContainer = btnElement.closest('.exercise-card').querySelector('.sets-container');
+                const rows = setsContainer.querySelectorAll('.set-row');
+                const currentSetsCount = rows.length;
+                
+                if (currentSetsCount > 0) {
+                    const newRow = rows[currentSetsCount - 1].cloneNode(true);
+                    newRow.querySelector('.set-checkbox').textContent = currentSetsCount + 1;
+                    newRow.querySelector('.set-checkbox').classList.remove('checked');
+                    newRow.querySelector('.set-reps').value = ''; // Leave reps blank to track fatigue
+                    setsContainer.appendChild(newRow);
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        window.removeSet = function(btnElement) {
+            try {
+                const setsContainer = btnElement.closest('.exercise-card').querySelector('.sets-container');
+                const rows = setsContainer.querySelectorAll('.set-row');
+                if (rows.length > 1) { 
+                    setsContainer.removeChild(rows[rows.length - 1]);
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        window.toggleSet = function(event) {
+            try {
+                if (event.target.classList.contains('set-checkbox')) {
+                    event.target.classList.toggle('checked');
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        // Advanced Smart Coach
         window.updateSmartCoach = function(inputElement) {
             try {
                 const card = inputElement.closest('.exercise-card');
@@ -621,25 +588,34 @@
                     if (found) { lastSession = found; break; }
                 }
 
-                const weightInput = card.querySelector('.ex-weight');
-                const repsInput = card.querySelector('.ex-reps');
+                const weightInputs = card.querySelectorAll('.set-weight');
+                const repsInputs = card.querySelectorAll('.set-reps');
 
                 if (lastSession && lastSession.completedSets > 0) {
-                    let weightStr = lastSession.weight || "";
-                    let numWeight = parseFloat(weightStr);
-                    let isIron = weightStr.includes('lbs') || !isNaN(numWeight);
+                    let lastWeight = "";
+                    let lastReps = "";
+                    if (lastSession.setsData && lastSession.setsData.length > 0) {
+                        lastWeight = lastSession.setsData[0].weight || "";
+                        lastReps = lastSession.setsData[0].reps || "";
+                    } else {
+                        lastWeight = lastSession.weight || "";
+                        lastReps = lastSession.reps || "";
+                    }
+
+                    let numWeight = parseFloat(lastWeight);
+                    let isIron = lastWeight.includes('lbs') || !isNaN(numWeight);
                     
                     if (isIron && !isNaN(numWeight)) {
                         let nextWeight = numWeight + 5; 
-                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: ${lastSession.completedSets} sets of ${numWeight} lbs. <strong>Target today: ${nextWeight} lbs</strong>.`;
-                        if(weightInput) weightInput.value = nextWeight;
+                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time Set 1 was ${numWeight} lbs. <strong>Target: ${nextWeight} lbs</strong>.`;
+                        weightInputs.forEach(input => input.value = nextWeight);
                     } else {
-                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: [ ${weightStr} ] for ${lastSession.completedSets} sets. Try to add 2 reps or bump up the tension!`;
-                        if(weightInput) weightInput.value = weightStr;
+                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time Set 1 was [ ${lastWeight} ]. Try to add reps or bump up tension!`;
+                        weightInputs.forEach(input => input.value = String(lastWeight).replace('Springs', '').replace('lbs','').trim());
                     }
                     
-                    let repVal = lastSession.reps ? String(lastSession.reps).replace('reps', '').trim() : '';
-                    if(repsInput) repsInput.value = repVal;
+                    let repVal = lastReps ? String(lastReps).replace('reps', '').trim() : '';
+                    repsInputs.forEach(input => input.value = repVal);
                     coachDiv.style.display = 'block';
 
                 } else {
@@ -649,8 +625,8 @@
                         coachDiv.innerHTML = `<strong>🎯 Target:</strong> Start with ${baseline.sets} sets of ${baseline.reps} reps at <strong>${baseline.weight} ${isIron ? 'lbs' : 'tension'}</strong>.`;
                         coachDiv.style.display = 'block';
                         
-                        if(weightInput) weightInput.value = baseline.weight;
-                        if(repsInput) repsInput.value = baseline.reps;
+                        weightInputs.forEach(input => input.value = baseline.weight);
+                        repsInputs.forEach(input => input.value = baseline.reps);
                     } else {
                         coachDiv.style.display = 'none';
                     }
@@ -658,35 +634,7 @@
             } catch(e) { console.error("Smart Coach Error:", e); }
         }
 
-        // Set Controls
-        window.addSet = function(btnElement) {
-            try {
-                const setsContainer = btnElement.closest('.exercise-card').querySelector('.sets-container');
-                const currentSetsCount = setsContainer.querySelectorAll('.set-checkbox').length;
-                const newSet = document.createElement('div');
-                newSet.className = 'set-checkbox';
-                newSet.textContent = currentSetsCount + 1;
-                setsContainer.appendChild(newSet);
-            } catch(e) { console.error(e); }
-        }
-
-        window.removeSet = function(btnElement) {
-            try {
-                const setsContainer = btnElement.closest('.exercise-card').querySelector('.sets-container');
-                const sets = setsContainer.querySelectorAll('.set-checkbox');
-                if (sets.length > 0) setsContainer.removeChild(sets[sets.length - 1]);
-            } catch(e) { console.error(e); }
-        }
-
-        window.toggleSet = function(event) {
-            try {
-                if (event.target.classList.contains('set-checkbox')) {
-                    event.target.classList.toggle('checked');
-                }
-            } catch(e) { console.error(e); }
-        }
-
-        // Data Saving
+        // Save Data with Independent Sets
         window.saveWorkout = function(containerId, dayName) {
             try {
                 const container = document.getElementById(containerId);
@@ -695,18 +643,28 @@
 
                 cards.forEach(card => {
                     const title = card.querySelector('.exercise-title-input').value.trim() || 'Unknown';
-                    let weight = card.querySelector('.ex-weight').value.trim();
-                    const reps = card.querySelector('.ex-reps').value.trim();
-                    const checkedSets = card.querySelectorAll('.set-checkbox.checked').length;
+                    const rows = card.querySelectorAll('.set-row');
+                    let setsData = [];
+                    let completedCount = 0;
 
-                    if (weight !== '' && !isNaN(weight)) weight += ' lbs';
-                    if (weight || reps || checkedSets > 0) {
-                        exercises.push({ title, weight, reps, completedSets: checkedSets });
+                    rows.forEach(row => {
+                        const cb = row.querySelector('.set-checkbox');
+                        if (cb && cb.classList.contains('checked')) {
+                            completedCount++;
+                            let w = row.querySelector('.set-weight').value.trim();
+                            let r = row.querySelector('.set-reps').value.trim();
+                            if (w !== '' && !isNaN(w)) w += ' lbs';
+                            setsData.push({ weight: w, reps: r });
+                        }
+                    });
+
+                    if (completedCount > 0) {
+                        exercises.push({ title, setsData, completedSets: completedCount });
                     }
                 });
 
                 if (exercises.length === 0) {
-                    alert("Enter data or check off sets before saving!");
+                    alert("Enter data and check off sets before saving!");
                     return;
                 }
 
@@ -724,6 +682,7 @@
             } catch(e) { console.error(e); alert("Error saving data."); }
         }
 
+        // Render Independent Sets in History
         window.renderHistory = function() {
             try {
                 const container = document.getElementById('history-content');
@@ -741,14 +700,23 @@
                                 <div style="font-size: 12px; margin-bottom: 10px; color: var(--text-muted);">${entry.date}</div>`;
                     
                     entry.exercises.forEach(ex => {
-                        const w = ex.weight ? `${ex.weight}` : '-';
-                        const r = ex.reps ? `${ex.reps} reps` : '-';
-                        const s = ex.completedSets ? `${ex.completedSets} sets done` : '0 sets done';
+                        let exHtml = `<strong>${ex.title}</strong><br>`;
                         
-                        html += `<div style="color: #fff; margin-bottom: 8px; border-bottom: 1px solid #333; padding-bottom: 4px;">
-                                    <strong>${ex.title}</strong><br>
-                                    <span style="color: var(--secondary)">${w} | ${r} | ${s}</span>
-                                 </div>`;
+                        if (ex.setsData && ex.setsData.length > 0) {
+                            ex.setsData.forEach((s, idx) => {
+                                const w = s.weight ? s.weight : '-';
+                                const r = s.reps ? `${s.reps} reps` : '-';
+                                exHtml += `<span style="color: var(--secondary); display: block; font-size: 13px; margin-top: 4px;">Set ${idx+1}: ${w} | ${r}</span>`;
+                            });
+                        } else {
+                            // Backwards compatibility for old logs
+                            const w = ex.weight ? `${ex.weight}` : '-';
+                            const r = ex.reps ? `${ex.reps} reps` : '-';
+                            const s = ex.completedSets ? `${ex.completedSets} sets done` : '0 sets done';
+                            exHtml += `<span style="color: var(--secondary)">${w} | ${r} | ${s}</span>`;
+                        }
+                        
+                        html += `<div style="color: #fff; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 6px;">${exHtml}</div>`;
                     });
                     html += `</div>`;
                 });
@@ -764,12 +732,11 @@
             }
         }
 
-        // Initialize Safely
         window.onload = () => {
             try {
-                const day1 = document.getElementById('day1');
-                if(day1) {
-                    day1.querySelectorAll('.exercise-title-input').forEach(input => updateSmartCoach(input));
+                const day_mon = document.getElementById('day_mon');
+                if(day_mon) {
+                    day_mon.querySelectorAll('.exercise-title-input').forEach(input => updateSmartCoach(input));
                 }
             } catch(e) { console.error("Init Error:", e); }
         };
