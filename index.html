@@ -1,3 +1,15 @@
+To make the Smart Coach truly intelligent, we need to upgrade it to use a **Double Progression Model**.
+
+Right now, the app blindly tells you to add 5 lbs or bump the tension regardless of how you performed. A specific coach needs to look at the *reps* you hit last time before telling you what weight to use.
+
+Here is the exact logic I have built into the new engine:
+
+* **For Heavy Iron (lbs):** The coach looks at your baseline target (e.g., 10 reps). If you hit or exceeded 10 reps last week, it will tell you to add 5 lbs. If you only hit 8 reps, it will tell you to keep the exact same weight but fight for 9 reps this week.
+* **For Reformer Days:** The coach now fully understands your categorical tension scale. If you hit your target reps, it automatically selects the next level up (e.g., jumping from *Light/Medium* to *Medium*). If you fall short, it tells you to stay at your current tension and squeeze out 2 more reps. It even recognizes the 100-rep Seated Bicep Curls and suggests +5 rep jumps if you fall short of 100.
+
+**Do not clear your cache.** Copy this entire block, replace the code in your `index.html` file on GitHub, commit the changes, close the app completely on your phone, and reopen it.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -160,6 +172,7 @@
         <option value="Footwork"></option>
         <option value="Single-Leg Press"></option>
         <option value="Seated Bicep Curls"></option>
+        <option value="Seated Rows"></option>
     </datalist>
 
     <div id="workouts-view" class="main-view active">
@@ -203,6 +216,20 @@
 
             <div class="exercise-card">
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Single-Leg Press" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+            
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Kneeling Ab Crunches" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="set-controls">
                     <span>Log Sets (Check when done):</span>
@@ -377,6 +404,20 @@
                 </div>
             </div>
 
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Seated Rows" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
             <button class="log-btn" onclick="saveWorkout('day_wed', 'Wed: Reformer Core')">Save Workout Log</button>
         </div>
 
@@ -509,8 +550,12 @@
             "Kneeling Ab Crunches": { sets: 3, reps: "20", weight: "Medium" },
             "Footwork": { sets: 3, reps: "15", weight: "Heavy" },
             "Single-Leg Press": { sets: 3, reps: "10", weight: "Medium/Heavy" },
-            "Seated Bicep Curls": { sets: 3, reps: "100", weight: "Light" }
+            "Seated Bicep Curls": { sets: 3, reps: "100", weight: "Light" },
+            "Seated Rows": { sets: 3, reps: "15", weight: "Medium/Heavy" }
         };
+
+        // Reformer Tension Scale Array for Progression Logic
+        const reformerTensions = ["Light", "Light/Medium", "Medium", "Medium/Heavy", "Heavy"];
 
         // Navigation UI
         window.switchMainView = function(viewId, btnElement) {
@@ -548,7 +593,7 @@
                     const newRow = rows[currentSetsCount - 1].cloneNode(true);
                     newRow.querySelector('.set-checkbox').textContent = currentSetsCount + 1;
                     newRow.querySelector('.set-checkbox').classList.remove('checked');
-                    newRow.querySelector('.set-reps').value = ''; // Leave reps blank to track fatigue
+                    newRow.querySelector('.set-reps').value = ''; 
                     setsContainer.appendChild(newRow);
                 }
             } catch(e) { console.error(e); }
@@ -572,7 +617,7 @@
             } catch(e) { console.error(e); }
         }
 
-        // Advanced Smart Coach
+        // Advanced Smart Coach - Double Progression Engine
         window.updateSmartCoach = function(inputElement) {
             try {
                 const card = inputElement.closest('.exercise-card');
@@ -581,6 +626,8 @@
                 const coachDiv = card.querySelector('.smart-coach');
                 const exerciseName = inputElement.value.trim();
                 const history = getSafeHistory();
+                const baseline = exerciseBaselines[exerciseName];
+                let targetReps = baseline ? parseInt(baseline.reps) : 10;
                 
                 let lastSession = null;
                 for (let i = 0; i < history.length; i++) {
@@ -602,24 +649,46 @@
                         lastReps = lastSession.reps || "";
                     }
 
+                    let numLastReps = parseInt(lastReps) || 0;
                     let numWeight = parseFloat(lastWeight);
                     let isIron = lastWeight.includes('lbs') || !isNaN(numWeight);
                     
                     if (isIron && !isNaN(numWeight)) {
-                        let nextWeight = numWeight + 5; 
-                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time Set 1 was ${numWeight} lbs. <strong>Target: ${nextWeight} lbs</strong>.`;
-                        weightInputs.forEach(input => input.value = nextWeight);
+                        // IRON LOGIC
+                        if (numLastReps >= targetReps) {
+                            let nextWeight = numWeight + 5; 
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> You hit ${numLastReps} reps! <strong>Action:</strong> Increase to <strong>${nextWeight} lbs</strong>.`;
+                            weightInputs.forEach(input => input.value = nextWeight);
+                            repsInputs.forEach(input => input.value = ""); // Blank so they have to work for it
+                        } else {
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: ${numLastReps} reps at ${numWeight} lbs. <strong>Action:</strong> Keep it at <strong>${numWeight} lbs</strong> and fight for <strong>${numLastReps + 1} reps</strong>!`;
+                            weightInputs.forEach(input => input.value = numWeight);
+                            repsInputs.forEach(input => input.value = numLastReps + 1);
+                        }
                     } else {
-                        coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time Set 1 was [ ${lastWeight} ]. Try to add reps or bump up tension!`;
-                        weightInputs.forEach(input => input.value = String(lastWeight).replace('Springs', '').replace('lbs','').trim());
+                        // REFORMER LOGIC (Categorical Scale)
+                        let cleanTension = String(lastWeight).replace('Springs', '').trim();
+                        let currentTensionIndex = reformerTensions.indexOf(cleanTension);
+                        
+                        if (numLastReps >= targetReps && currentTensionIndex >= 0 && currentTensionIndex < reformerTensions.length - 1) {
+                            let nextTension = reformerTensions[currentTensionIndex + 1];
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Goal achieved (${numLastReps} reps)! <strong>Action:</strong> Level up tension to <strong>${nextTension}</strong>.`;
+                            weightInputs.forEach(input => input.value = nextTension);
+                            repsInputs.forEach(input => input.value = ""); 
+                        } else if (numLastReps >= targetReps && currentTensionIndex === reformerTensions.length - 1) {
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Max tension reached at ${numLastReps} reps! <strong>Action:</strong> Add more slow, controlled reps.`;
+                            weightInputs.forEach(input => input.value = cleanTension);
+                            repsInputs.forEach(input => input.value = numLastReps + 2);
+                        } else {
+                            let repJump = targetReps >= 50 ? 5 : 2; // Jump by 5 for 100-rep sets, otherwise 2
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: ${numLastReps} reps at ${cleanTension}. <strong>Action:</strong> Keep tension and push for <strong>${numLastReps + repJump} reps</strong>.`;
+                            weightInputs.forEach(input => input.value = cleanTension);
+                            repsInputs.forEach(input => input.value = numLastReps + repJump);
+                        }
                     }
-                    
-                    let repVal = lastReps ? String(lastReps).replace('reps', '').trim() : '';
-                    repsInputs.forEach(input => input.value = repVal);
                     coachDiv.style.display = 'block';
 
                 } else {
-                    const baseline = exerciseBaselines[exerciseName];
                     if (baseline) {
                         let isIron = !isNaN(parseFloat(baseline.weight));
                         coachDiv.innerHTML = `<strong>🎯 Target:</strong> Start with ${baseline.sets} sets of ${baseline.reps} reps at <strong>${baseline.weight} ${isIron ? 'lbs' : 'tension'}</strong>.`;
@@ -743,3 +812,5 @@
     </script>
 </body>
 </html>
+
+```
