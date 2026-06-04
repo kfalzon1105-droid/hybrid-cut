@@ -1,15 +1,3 @@
-To make the Smart Coach truly intelligent, we need to upgrade it to use a **Double Progression Model**.
-
-Right now, the app blindly tells you to add 5 lbs or bump the tension regardless of how you performed. A specific coach needs to look at the *reps* you hit last time before telling you what weight to use.
-
-Here is the exact logic I have built into the new engine:
-
-* **For Heavy Iron (lbs):** The coach looks at your baseline target (e.g., 10 reps). If you hit or exceeded 10 reps last week, it will tell you to add 5 lbs. If you only hit 8 reps, it will tell you to keep the exact same weight but fight for 9 reps this week.
-* **For Reformer Days:** The coach now fully understands your categorical tension scale. If you hit your target reps, it automatically selects the next level up (e.g., jumping from *Light/Medium* to *Medium*). If you fall short, it tells you to stay at your current tension and squeeze out 2 more reps. It even recognizes the 100-rep Seated Bicep Curls and suggests +5 rep jumps if you fall short of 100.
-
-**Do not clear your cache.** Copy this entire block, replace the code in your `index.html` file on GitHub, commit the changes, close the app completely on your phone, and reopen it.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -812,5 +800,3 @@ Here is the exact logic I have built into the new engine:
     </script>
 </body>
 </html>
-
-```
