@@ -161,6 +161,10 @@
         <option value="Single-Leg Press"></option>
         <option value="Seated Bicep Curls"></option>
         <option value="Seated Rows"></option>
+        <option value="Steady State Cardio"></option>
+        <option value="Pull-ups"></option>
+        <option value="Push-ups"></option>
+        <option value="Dumbbell Lateral Raises"></option>
     </datalist>
 
     <div id="workouts-view" class="main-view active">
@@ -484,11 +488,76 @@
             <button class="log-btn" onclick="saveWorkout('day_thu', 'Thu: Heavy Lower')">Save Workout Log</button>
         </div>
 
-        <!-- FRIDAY, SATURDAY, SUNDAY: REST DAYS -->
+        <!-- FRIDAY: CARDIO, CALISTHENICS & WEIGHTS -->
         <div id="day_fri" class="day-container">
-            <h2>Fri: Active Recovery</h2>
-            <div class="warmup-card"><h3>Rest Day</h3>Use today to recover. Light stretching, a walk, or complete rest.</div>
+            <h2>Fri: Cardio & Calisthenics</h2>
+            
+            <div class="warmup-card">
+                <h3>🔥 Hybrid Warm-Up</h3>
+                <strong>1. Core Activation:</strong> 2 sets of 10 Bird-Dogs and Dead Bugs to protect the lower back.<br><br>
+                <strong>2. Joint Prep:</strong> 20 arm circles, 10 torso twists.<br><br>
+                <strong>3. Hip/Knee Check:</strong> 10 slow bodyweight squats, focusing on 50/50 weight distribution.<br><br>
+                <em>Focus on steady, pain-free movement today. If the right knee aches during cardio, switch to a low-impact option like a stationary bike.</em>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Steady State Cardio" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="Level/Res"><input type="number" class="set-reps" placeholder="Mins"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Pull-ups" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs/BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs/BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs/BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Push-ups" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs/BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs/BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs/BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Dumbbell Lateral Raises" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <button class="log-btn" onclick="saveWorkout('day_fri', 'Fri: Cardio, Calisthenics & Lifts')">Save Workout Log</button>
         </div>
+
+        <!-- SATURDAY, SUNDAY: REST DAYS -->
         <div id="day_sat" class="day-container">
             <h2>Sat: Active Recovery</h2>
             <div class="warmup-card"><h3>Rest Day</h3>Focus on joint mobility or enjoy a complete rest day.</div>
@@ -539,7 +608,11 @@
             "Footwork": { sets: 3, reps: "15", weight: "Heavy" },
             "Single-Leg Press": { sets: 3, reps: "10", weight: "Medium/Heavy" },
             "Seated Bicep Curls": { sets: 3, reps: "100", weight: "Light" },
-            "Seated Rows": { sets: 3, reps: "15", weight: "Medium/Heavy" }
+            "Seated Rows": { sets: 3, reps: "15", weight: "Medium/Heavy" },
+            "Steady State Cardio": { sets: 1, reps: "30", weight: "Zone 2" },
+            "Pull-ups": { sets: 3, reps: "8", weight: "BW" },
+            "Push-ups": { sets: 3, reps: "15", weight: "BW" },
+            "Dumbbell Lateral Raises": { sets: 3, reps: "12", weight: "15" }
         };
 
         // Reformer Tension Scale Array for Progression Logic
@@ -654,7 +727,7 @@
                             repsInputs.forEach(input => input.value = numLastReps + 1);
                         }
                     } else {
-                        // REFORMER LOGIC (Categorical Scale)
+                        // REFORMER / BW LOGIC (Categorical Scale)
                         let cleanTension = String(lastWeight).replace('Springs', '').trim();
                         let currentTensionIndex = reformerTensions.indexOf(cleanTension);
                         
@@ -679,7 +752,7 @@
                 } else {
                     if (baseline) {
                         let isIron = !isNaN(parseFloat(baseline.weight));
-                        coachDiv.innerHTML = `<strong>🎯 Target:</strong> Start with ${baseline.sets} sets of ${baseline.reps} reps at <strong>${baseline.weight} ${isIron ? 'lbs' : 'tension'}</strong>.`;
+                        coachDiv.innerHTML = `<strong>🎯 Target:</strong> Start with ${baseline.sets} sets of ${baseline.reps} reps at <strong>${baseline.weight} ${isIron ? 'lbs' : ''}</strong>.`;
                         coachDiv.style.display = 'block';
                         
                         weightInputs.forEach(input => input.value = baseline.weight);
