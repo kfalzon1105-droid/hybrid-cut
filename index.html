@@ -150,6 +150,7 @@
         <option value="Leg Extensions"></option>
         <option value="Standing Leg Curls"></option>
         <option value="Barbell Bench Press"></option>
+        <option value="Seated Barbell Press"></option>
         <option value="Lat Pulldowns"></option>
         <option value="Barbell Bent-Over Rows"></option>
         <option value="EZ Bar Front Raises"></option>
@@ -159,12 +160,14 @@
         <option value="Kneeling Ab Crunches"></option>
         <option value="Footwork"></option>
         <option value="Single-Leg Press"></option>
+        <option value="Reformer Hamstring Pulls"></option>
         <option value="Seated Bicep Curls"></option>
         <option value="Seated Rows"></option>
         <option value="Steady State Cardio"></option>
         <option value="Pull-ups"></option>
         <option value="Push-ups"></option>
         <option value="Dumbbell Lateral Raises"></option>
+        <option value="Bodyweight Calf Raises"></option>
     </datalist>
 
     <div id="workouts-view" class="main-view active">
@@ -208,6 +211,20 @@
 
             <div class="exercise-card">
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Single-Leg Press" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Reformer Hamstring Pulls" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="set-controls">
                     <span>Log Sets (Check when done):</span>
@@ -267,6 +284,21 @@
 
             <div class="exercise-card">
                 <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bench Press" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">4</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Seated Barbell Press" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="set-controls">
                     <span>Log Sets (Check when done):</span>
@@ -563,6 +595,20 @@
                 </div>
             </div>
 
+            <div class="exercise-card">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Bodyweight Calf Raises" onchange="updateSmartCoach(this)">
+                <div class="smart-coach"></div>
+                <div class="set-controls">
+                    <span>Log Sets (Check when done):</span>
+                    <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
+                </div>
+                <div class="sets-container">
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                </div>
+            </div>
+
             <button class="log-btn" onclick="saveWorkout('day_sat', 'Sat: Cardio & Calisthenics')">Save Workout Log</button>
         </div>
 
@@ -603,6 +649,7 @@
             "Leg Extensions": { sets: 3, reps: "12", weight: "40" },
             "Standing Leg Curls": { sets: 3, reps: "12", weight: "30" },
             "Barbell Bench Press": { sets: 4, reps: "10", weight: "95" },
+            "Seated Barbell Press": { sets: 4, reps: "10", weight: "45" },
             "Lat Pulldowns": { sets: 4, reps: "10", weight: "80" },
             "Barbell Bent-Over Rows": { sets: 4, reps: "10", weight: "95" },
             "EZ Bar Front Raises": { sets: 3, reps: "12", weight: "30" },
@@ -612,12 +659,14 @@
             "Kneeling Ab Crunches": { sets: 3, reps: "20", weight: "Medium" },
             "Footwork": { sets: 3, reps: "15", weight: "Heavy" },
             "Single-Leg Press": { sets: 3, reps: "10", weight: "Medium/Heavy" },
+            "Reformer Hamstring Pulls": { sets: 3, reps: "15", weight: "Medium" },
             "Seated Bicep Curls": { sets: 3, reps: "100", weight: "Light" },
             "Seated Rows": { sets: 3, reps: "15", weight: "Medium/Heavy" },
             "Steady State Cardio": { sets: 1, reps: "30", weight: "Zone 2" },
             "Pull-ups": { sets: 3, reps: "8", weight: "BW" },
             "Push-ups": { sets: 3, reps: "15", weight: "BW" },
-            "Dumbbell Lateral Raises": { sets: 3, reps: "12", weight: "15" }
+            "Dumbbell Lateral Raises": { sets: 3, reps: "12", weight: "15" },
+            "Bodyweight Calf Raises": { sets: 3, reps: "20", weight: "BW" }
         };
 
         // Reformer Tension Scale Array for Progression Logic
