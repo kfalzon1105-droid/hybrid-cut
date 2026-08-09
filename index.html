@@ -160,7 +160,7 @@
         <option value="Kneeling Ab Crunches"></option>
         <option value="Footwork"></option>
         <option value="Single-Leg Press"></option>
-        <option value="Reformer Hamstring Pulls"></option>
+        <option value="Reformer Hip Thrusts"></option>
         <option value="Seated Bicep Curls"></option>
         <option value="Seated Rows"></option>
         <option value="Steady State Cardio"></option>
@@ -224,7 +224,7 @@
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Reformer Hamstring Pulls" onchange="updateSmartCoach(this)">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Reformer Hip Thrusts" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="set-controls">
                     <span>Log Sets (Check when done):</span>
@@ -261,7 +261,6 @@
                 <div class="sets-container">
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
-                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
                 </div>
             </div>
 
@@ -352,7 +351,6 @@
                 <div class="sets-container">
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
-                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
                 </div>
             </div>
 
@@ -366,7 +364,6 @@
                 <div class="sets-container">
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
-                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
                 </div>
             </div>
 
@@ -396,7 +393,6 @@
                 <div class="sets-container">
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
-                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
                 </div>
             </div>
 
@@ -424,7 +420,6 @@
                 <div class="sets-container">
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
                     <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
-                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><select class="set-weight"><option value="Light">Light</option><option value="Light/Medium">Light/Medium</option><option value="Medium">Medium</option><option value="Medium/Heavy">Medium/Heavy</option><option value="Heavy">Heavy</option></select><input type="number" class="set-reps" placeholder="Reps"></div>
                 </div>
             </div>
 
@@ -653,14 +648,14 @@
             "Lat Pulldowns": { sets: 4, reps: "10", weight: "80" },
             "Barbell Bent-Over Rows": { sets: 4, reps: "10", weight: "95" },
             "EZ Bar Front Raises": { sets: 3, reps: "12", weight: "30" },
-            "EZ Bar Curls": { sets: 3, reps: "10", weight: "40" },
-            "EZ Bar Skull Crushers": { sets: 3, reps: "10", weight: "40" },
-            "Supine Arm Pulls": { sets: 3, reps: "15", weight: "Light/Medium" },
+            "EZ Bar Curls": { sets: 2, reps: "10", weight: "40" },
+            "EZ Bar Skull Crushers": { sets: 2, reps: "10", weight: "40" },
+            "Supine Arm Pulls": { sets: 2, reps: "15", weight: "Light/Medium" },
             "Kneeling Ab Crunches": { sets: 3, reps: "20", weight: "Medium" },
             "Footwork": { sets: 3, reps: "15", weight: "Heavy" },
             "Single-Leg Press": { sets: 3, reps: "10", weight: "Medium/Heavy" },
-            "Reformer Hamstring Pulls": { sets: 3, reps: "15", weight: "Medium" },
-            "Seated Bicep Curls": { sets: 3, reps: "100", weight: "Light" },
+            "Reformer Hip Thrusts": { sets: 3, reps: "15", weight: "Medium" },
+            "Seated Bicep Curls": { sets: 2, reps: "100", weight: "Light" },
             "Seated Rows": { sets: 3, reps: "15", weight: "Medium/Heavy" },
             "Steady State Cardio": { sets: 1, reps: "30", weight: "Zone 2" },
             "Pull-ups": { sets: 3, reps: "8", weight: "BW" },
@@ -732,7 +727,7 @@
             } catch(e) { console.error(e); }
         }
 
-        // Advanced Smart Coach - Double Progression Engine
+        // Advanced Smart Coach - Whole Workout Analysis
         window.updateSmartCoach = function(inputElement) {
             try {
                 const card = inputElement.closest('.exercise-card');
@@ -743,6 +738,7 @@
                 const history = getSafeHistory();
                 const baseline = exerciseBaselines[exerciseName];
                 let targetReps = baseline ? parseInt(baseline.reps) : 10;
+                let targetSets = baseline ? parseInt(baseline.sets) : 3;
                 
                 let lastSession = null;
                 for (let i = 0; i < history.length; i++) {
@@ -754,51 +750,64 @@
                 const repsInputs = card.querySelectorAll('.set-reps');
 
                 if (lastSession && lastSession.completedSets > 0) {
-                    let lastWeight = "";
-                    let lastReps = "";
+                    let weightToUse = "";
+                    let minReps = Infinity;
+                    let setsCompleted = lastSession.completedSets;
+                    
+                    // Scan all sets to find the baseline weight and the lowest rep count achieved
                     if (lastSession.setsData && lastSession.setsData.length > 0) {
-                        lastWeight = lastSession.setsData[0].weight || "";
-                        lastReps = lastSession.setsData[0].reps || "";
+                        weightToUse = lastSession.setsData[0].weight || "";
+                        lastSession.setsData.forEach(set => {
+                            let r = parseInt(set.reps) || 0;
+                            if (r < minReps) minReps = r;
+                        });
                     } else {
-                        lastWeight = lastSession.weight || "";
-                        lastReps = lastSession.reps || "";
+                        weightToUse = lastSession.weight || "";
+                        minReps = parseInt(lastSession.reps) || 0;
                     }
 
-                    let numLastReps = parseInt(lastReps) || 0;
-                    let numWeight = parseFloat(lastWeight);
-                    let isIron = lastWeight.includes('lbs') || !isNaN(numWeight);
+                    let numWeight = parseFloat(weightToUse);
+                    let isIron = weightToUse.includes('lbs') || !isNaN(numWeight);
                     
                     if (isIron && !isNaN(numWeight)) {
                         // IRON LOGIC
-                        if (numLastReps >= targetReps) {
+                        if (setsCompleted >= targetSets && minReps >= targetReps) {
                             let nextWeight = numWeight + 5; 
-                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> You hit ${numLastReps} reps! <strong>Action:</strong> Increase to <strong>${nextWeight} lbs</strong>.`;
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> You nailed ${targetReps}+ reps across ALL ${setsCompleted} sets! <strong>Action:</strong> Increase to <strong>${nextWeight} lbs</strong>.`;
                             weightInputs.forEach(input => input.value = nextWeight);
                             repsInputs.forEach(input => input.value = ""); // Blank so they have to work for it
+                        } else if (setsCompleted < targetSets) {
+                             coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time you only finished ${setsCompleted}/${targetSets} sets at ${numWeight} lbs. <strong>Action:</strong> Stay at <strong>${numWeight} lbs</strong> and complete all sets!`;
+                             weightInputs.forEach(input => input.value = numWeight);
+                             repsInputs.forEach(input => input.value = targetReps);
                         } else {
-                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: ${numLastReps} reps at ${numWeight} lbs. <strong>Action:</strong> Keep it at <strong>${numWeight} lbs</strong> and fight for <strong>${numLastReps + 1} reps</strong>!`;
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time your lowest set was ${minReps} reps at ${numWeight} lbs. <strong>Action:</strong> Keep it at <strong>${numWeight} lbs</strong> and fight for <strong>${targetReps} reps</strong> on EVERY set!`;
                             weightInputs.forEach(input => input.value = numWeight);
-                            repsInputs.forEach(input => input.value = numLastReps + 1);
+                            repsInputs.forEach(input => input.value = minReps + 1 > targetReps ? targetReps : minReps + 1);
                         }
                     } else {
                         // REFORMER / BW LOGIC (Categorical Scale)
-                        let cleanTension = String(lastWeight).replace('Springs', '').trim();
+                        let cleanTension = String(weightToUse).replace('Springs', '').trim();
                         let currentTensionIndex = reformerTensions.indexOf(cleanTension);
                         
-                        if (numLastReps >= targetReps && currentTensionIndex >= 0 && currentTensionIndex < reformerTensions.length - 1) {
+                        if (setsCompleted >= targetSets && minReps >= targetReps && currentTensionIndex >= 0 && currentTensionIndex < reformerTensions.length - 1) {
                             let nextTension = reformerTensions[currentTensionIndex + 1];
-                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Goal achieved (${numLastReps} reps)! <strong>Action:</strong> Level up tension to <strong>${nextTension}</strong>.`;
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Goal achieved (${targetReps} reps on all sets)! <strong>Action:</strong> Level up tension to <strong>${nextTension}</strong>.`;
                             weightInputs.forEach(input => input.value = nextTension);
                             repsInputs.forEach(input => input.value = ""); 
-                        } else if (numLastReps >= targetReps && currentTensionIndex === reformerTensions.length - 1) {
-                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Max tension reached at ${numLastReps} reps! <strong>Action:</strong> Add more slow, controlled reps.`;
+                        } else if (setsCompleted >= targetSets && minReps >= targetReps) {
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Goal achieved across all sets! <strong>Action:</strong> Add more slow, controlled reps.`;
                             weightInputs.forEach(input => input.value = cleanTension);
-                            repsInputs.forEach(input => input.value = numLastReps + 2);
+                            repsInputs.forEach(input => input.value = minReps + 2);
+                        } else if (setsCompleted < targetSets) {
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> You did ${setsCompleted}/${targetSets} sets at ${cleanTension}. <strong>Action:</strong> Stick with <strong>${cleanTension}</strong> and finish all sets.`;
+                            weightInputs.forEach(input => input.value = cleanTension);
+                            repsInputs.forEach(input => input.value = targetReps);
                         } else {
-                            let repJump = targetReps >= 50 ? 5 : 2; // Jump by 5 for 100-rep sets, otherwise 2
-                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time: ${numLastReps} reps at ${cleanTension}. <strong>Action:</strong> Keep tension and push for <strong>${numLastReps + repJump} reps</strong>.`;
+                            let repJump = targetReps >= 50 ? 5 : 2; 
+                            coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Lowest set was ${minReps} reps at ${cleanTension}. <strong>Action:</strong> Keep tension/weight and push for <strong>${minReps + repJump} reps</strong>.`;
                             weightInputs.forEach(input => input.value = cleanTension);
-                            repsInputs.forEach(input => input.value = numLastReps + repJump);
+                            repsInputs.forEach(input => input.value = minReps + repJump > targetReps ? targetReps : minReps + repJump);
                         }
                     }
                     coachDiv.style.display = 'block';
