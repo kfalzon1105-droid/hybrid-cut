@@ -20,7 +20,7 @@
             color: var(--text-main);
             margin: 0;
             padding: 0;
-            padding-bottom: 80px;
+            padding-bottom: 85px;
         }
         header {
             background-color: var(--card-bg);
@@ -38,6 +38,79 @@
         .day-container { display: none; padding: 15px 0; }
         .day-container.active { display: block; }
         h2 { color: var(--primary); margin-top: 10px; padding: 0 15px; }
+
+        .burn-card {
+            background-color: #1a2625;
+            border: 1px solid var(--secondary);
+            border-radius: 10px;
+            padding: 14px 15px;
+            margin: 0 15px 15px 15px;
+        }
+        .burn-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .burn-title {
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .burn-readout {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+        .burn-readout span {
+            color: var(--secondary);
+        }
+        .burn-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .timer-btn {
+            background-color: var(--secondary);
+            color: #121212;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .timer-btn.secondary-btn {
+            background-color: #333;
+            color: #ffffff;
+        }
+        .burn-mins-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .burn-mins-input {
+            width: 62px;
+            padding: 6px 8px;
+            background-color: #333;
+            border: 1px solid #444;
+            color: #ffffff;
+            border-radius: 5px;
+            font-size: 14px;
+            text-align: center;
+        }
+        .burn-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
         
         .warmup-card {
             background-color: #252525;
@@ -119,6 +192,19 @@
             border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer;
         }
 
+        .small-btn {
+            background-color: var(--secondary);
+            color: #121212;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 8px;
+        }
+
         .reset-btn {
             width: calc(100% - 30px); margin: 10px 15px 20px 15px; padding: 15px;
             background-color: transparent; color: var(--danger); border: 1px solid var(--danger);
@@ -128,13 +214,75 @@
         .top-nav { display: flex; background-color: #1a1a1a; overflow-x: auto; padding: 10px 15px; gap: 10px; white-space: nowrap; }
         .top-nav button { background-color: #333; color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; flex-shrink: 0; }
         .top-nav button.active { background-color: var(--primary); color: var(--bg-color); }
+
+        .macro-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .macro-box {
+            background-color: #252525;
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid #333;
+        }
+        .macro-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .macro-val {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .form-grid.two-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .dark-input, .dark-select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            background-color: #333;
+            border: 1px solid #444;
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .meal-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+            gap: 10px;
+        }
+        .del-btn {
+            background-color: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
         
         nav.bottom-nav {
             position: fixed; bottom: 0; width: 100%; background-color: var(--card-bg);
-            display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #333;
+            display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #333;
+            z-index: 100;
         }
         .nav-btn {
-            background: none; border: none; color: var(--text-muted); font-size: 14px;
+            background: none; border: none; color: var(--text-muted); font-size: 13px;
             cursor: pointer; font-weight: bold; display: flex; flex-direction: column; align-items: center; gap: 4px;
         }
         .nav-btn.active { color: var(--primary); }
@@ -150,8 +298,9 @@
         <option value="Leg Extensions"></option>
         <option value="Standing Leg Curls"></option>
         <option value="Barbell Bench Press"></option>
-        <option value="Seated Barbell Press"></option>
+        <option value="Barbell Overhead Press"></option>
         <option value="Lat Pulldowns"></option>
+        <option value="Seated Cable Rows"></option>
         <option value="Barbell Bent-Over Rows"></option>
         <option value="EZ Bar Front Raises"></option>
         <option value="EZ Bar Curls"></option>
@@ -164,7 +313,6 @@
         <option value="Seated Bicep Curls"></option>
         <option value="Seated Rows"></option>
         <option value="Steady State Cardio"></option>
-        <option value="Pull-ups"></option>
         <option value="Push-ups"></option>
         <option value="Dumbbell Lateral Raises"></option>
         <option value="Bodyweight Calf Raises"></option>
@@ -185,6 +333,18 @@
         <!-- MONDAY: REFORMER LEGS -->
         <div id="day_mon" class="day-container active">
             <h2>Mon: Reformer Legs</h2>
+            <div class="burn-card" data-day="day_mon" data-met="3.6" data-default-mins="45">
+                <div class="burn-header">
+                    <div class="burn-title">🔥 Est. Burn (218 lbs)</div>
+                    <div class="burn-readout"><span class="burn-kcal">0</span> kcal</div>
+                </div>
+                <div class="burn-controls">
+                    <button class="timer-btn" onclick="toggleDayTimer('day_mon', this)">Start Timer</button>
+                    <button class="timer-btn secondary-btn" onclick="resetDayTimer('day_mon')">Reset</button>
+                    <label class="burn-mins-wrap">Mins: <input type="number" min="0" max="240" value="45" class="burn-mins-input" oninput="syncBurnFromMins('day_mon', this.value)"></label>
+                </div>
+                <div class="burn-note">Timer: <span class="timer-clock">00:00</span> · Reformer & rehab profile (3.6 MET)</div>
+            </div>
             <div class="warmup-card">
                 <h3>🔥 Rehab & Alignment Warm-Up</h3>
                 <strong>1. Pelvic Tilts (Imprinting):</strong> Lie on carriage, feet on footbar. Exhale to gently press lower back into carriage; inhale to release.<br><br>
@@ -267,18 +427,27 @@
             <button class="log-btn" onclick="saveWorkout('day_mon', 'Mon: Reformer Legs')">Save Workout Log</button>
         </div>
 
-        <!-- TUESDAY: HEAVY UPPER -->
+        <!-- TUESDAY: FULL GYM HEAVY UPPER -->
         <div id="day_tue" class="day-container">
-            <h2>Tue: Heavy Upper</h2>
+            <h2>Tue: Full Gym Heavy Upper</h2>
+            <div class="burn-card" data-day="day_tue" data-met="4.5" data-default-mins="55">
+                <div class="burn-header">
+                    <div class="burn-title">🔥 Est. Burn (218 lbs)</div>
+                    <div class="burn-readout"><span class="burn-kcal">0</span> kcal</div>
+                </div>
+                <div class="burn-controls">
+                    <button class="timer-btn" onclick="toggleDayTimer('day_tue', this)">Start Timer</button>
+                    <button class="timer-btn secondary-btn" onclick="resetDayTimer('day_tue')">Reset</button>
+                    <label class="burn-mins-wrap">Mins: <input type="number" min="0" max="240" value="55" class="burn-mins-input" oninput="syncBurnFromMins('day_tue', this.value)"></label>
+                </div>
+                <div class="burn-note">Timer: <span class="timer-clock">00:00</span> · Heavy Upper compounds (4.5 MET)</div>
+            </div>
             <div class="warmup-card">
-                <h3>🔥 Rehab Warm-Up (10–15 mins)</h3>
-                <em>Prioritize loading RIGHT hip and decompressing LEFT side.</em><br><br>
-                <strong>1. Single-Leg Bridge (RIGHT bias):</strong> 8–10 reps x 2–3 sets.<br>
-                <strong>2. Side-Lying Hip Abduction (RIGHT):</strong> 12–15 reps x 2 sets.<br>
-                <strong>3. Partial Reverse Lunge:</strong> 3 sets of 10 reps.<br>
-                <strong>4. Right Hip Flexor Stretch:</strong> 30–45 sec x 2 sets.<br>
-                <strong>5. LEFT Side Bend Stretch:</strong> 30 sec x 2 sets.<br>
-                <strong>6. Figure-4 / Piriformis Stretch:</strong> Both sides, 30–45 sec x 2 sets.
+                <h3>🔥 Full Gym Access Session</h3>
+                <em>Leverage commercial machines and heavy free weights for maximum output.</em><br><br>
+                <strong>1. Single-Leg Bridge (RIGHT bias):</strong> 8–10 reps x 2 sets.<br>
+                <strong>2. Right Hip Flexor Stretch:</strong> 30–45 sec x 2 sets.<br>
+                <strong>3. Banded Shoulder Warm-up:</strong> 2 sets of face pulls or light rotator cuff work.
             </div>
 
             <div class="exercise-card">
@@ -297,7 +466,7 @@
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Seated Barbell Press" onchange="updateSmartCoach(this)">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Overhead Press" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="set-controls">
                     <span>Log Sets (Check when done):</span>
@@ -327,7 +496,7 @@
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bent-Over Rows" onchange="updateSmartCoach(this)">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Seated Cable Rows" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="set-controls">
                     <span>Log Sets (Check when done):</span>
@@ -367,12 +536,24 @@
                 </div>
             </div>
 
-            <button class="log-btn" onclick="saveWorkout('day_tue', 'Tue: Heavy Upper')">Save Workout Log</button>
+            <button class="log-btn" onclick="saveWorkout('day_tue', 'Tue: Full Gym Heavy Upper')">Save Workout Log</button>
         </div>
 
         <!-- WEDNESDAY: REFORMER CORE -->
         <div id="day_wed" class="day-container">
             <h2>Wed: Reformer Core</h2>
+            <div class="burn-card" data-day="day_wed" data-met="3.5" data-default-mins="45">
+                <div class="burn-header">
+                    <div class="burn-title">🔥 Est. Burn (218 lbs)</div>
+                    <div class="burn-readout"><span class="burn-kcal">0</span> kcal</div>
+                </div>
+                <div class="burn-controls">
+                    <button class="timer-btn" onclick="toggleDayTimer('day_wed', this)">Start Timer</button>
+                    <button class="timer-btn secondary-btn" onclick="resetDayTimer('day_wed')">Reset</button>
+                    <label class="burn-mins-wrap">Mins: <input type="number" min="0" max="240" value="45" class="burn-mins-input" oninput="syncBurnFromMins('day_wed', this.value)"></label>
+                </div>
+                <div class="burn-note">Timer: <span class="timer-clock">00:00</span> · Reformer core & upper profile (3.5 MET)</div>
+            </div>
             <div class="warmup-card">
                 <h3>🔥 Rehab & Alignment Warm-Up</h3>
                 <strong>1. Pelvic Tilts (Imprinting):</strong> Lie on carriage, feet on footbar.<br><br>
@@ -443,6 +624,18 @@
         <!-- THURSDAY: ACTIVE RECOVERY -->
         <div id="day_thu" class="day-container">
             <h2>Thu: Active Recovery</h2>
+            <div class="burn-card" data-day="day_thu" data-met="2.2" data-default-mins="30">
+                <div class="burn-header">
+                    <div class="burn-title">🔥 Est. Burn (218 lbs)</div>
+                    <div class="burn-readout"><span class="burn-kcal">0</span> kcal</div>
+                </div>
+                <div class="burn-controls">
+                    <button class="timer-btn" onclick="toggleDayTimer('day_thu', this)">Start Timer</button>
+                    <button class="timer-btn secondary-btn" onclick="resetDayTimer('day_thu')">Reset</button>
+                    <label class="burn-mins-wrap">Mins: <input type="number" min="0" max="240" value="30" class="burn-mins-input" oninput="syncBurnFromMins('day_thu', this.value)"></label>
+                </div>
+                <div class="burn-note">Timer: <span class="timer-clock">00:00</span> · Mobility / active recovery (2.2 MET)</div>
+            </div>
             <div class="warmup-card">
                 <h3>Rest Day</h3>
                 Focus on joint mobility or enjoy a complete rest day.
@@ -452,6 +645,18 @@
         <!-- FRIDAY: HEAVY LOWER -->
         <div id="day_fri" class="day-container">
             <h2>Fri: Heavy Lower</h2>
+            <div class="burn-card" data-day="day_fri" data-met="5.0" data-default-mins="50">
+                <div class="burn-header">
+                    <div class="burn-title">🔥 Est. Burn (218 lbs)</div>
+                    <div class="burn-readout"><span class="burn-kcal">0</span> kcal</div>
+                </div>
+                <div class="burn-controls">
+                    <button class="timer-btn" onclick="toggleDayTimer('day_fri', this)">Start Timer</button>
+                    <button class="timer-btn secondary-btn" onclick="resetDayTimer('day_fri')">Reset</button>
+                    <label class="burn-mins-wrap">Mins: <input type="number" min="0" max="240" value="50" class="burn-mins-input" oninput="syncBurnFromMins('day_fri', this.value)"></label>
+                </div>
+                <div class="burn-note">Timer: <span class="timer-clock">00:00</span> · Heavy Lower compounds (5.0 MET)</div>
+            </div>
             <div class="warmup-card">
                 <h3>🔥 Rehab Warm-Up (10–15 mins)</h3>
                 <em>Prioritize loading RIGHT hip and decompressing LEFT side.</em><br><br>
@@ -527,6 +732,18 @@
         <!-- SATURDAY: CARDIO & CALISTHENICS -->
         <div id="day_sat" class="day-container">
             <h2>Sat: Cardio & Calisthenics</h2>
+            <div class="burn-card" data-day="day_sat" data-met="5.8" data-default-mins="50">
+                <div class="burn-header">
+                    <div class="burn-title">🔥 Est. Burn (218 lbs)</div>
+                    <div class="burn-readout"><span class="burn-kcal">0</span> kcal</div>
+                </div>
+                <div class="burn-controls">
+                    <button class="timer-btn" onclick="toggleDayTimer('day_sat', this)">Start Timer</button>
+                    <button class="timer-btn secondary-btn" onclick="resetDayTimer('day_sat')">Reset</button>
+                    <label class="burn-mins-wrap">Mins: <input type="number" min="0" max="240" value="50" class="burn-mins-input" oninput="syncBurnFromMins('day_sat', this.value)"></label>
+                </div>
+                <div class="burn-note">Timer: <span class="timer-clock">00:00</span> · Cardio + calisthenics profile (5.8 MET)</div>
+            </div>
             
             <div class="warmup-card">
                 <h3>🔥 Hybrid Warm-Up</h3>
@@ -549,16 +766,16 @@
             </div>
 
             <div class="exercise-card">
-                <input type="text" class="exercise-title-input" list="exercise-list" value="Pull-ups" onchange="updateSmartCoach(this)">
+                <input type="text" class="exercise-title-input" list="exercise-list" value="Barbell Bent-Over Rows" onchange="updateSmartCoach(this)">
                 <div class="smart-coach"></div>
                 <div class="set-controls">
                     <span>Log Sets (Check when done):</span>
                     <div><button class="set-btn remove" onclick="removeSet(this)">-</button><button class="set-btn add" onclick="addSet(this)">+</button></div>
                 </div>
                 <div class="sets-container">
-                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs/BW"><input type="number" class="set-reps" placeholder="Reps"></div>
-                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs/BW"><input type="number" class="set-reps" placeholder="Reps"></div>
-                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs/BW"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">1</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">2</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
+                    <div class="set-row"><div class="set-checkbox" onclick="toggleSet(event)">3</div><input type="text" class="set-weight" placeholder="lbs"><input type="number" class="set-reps" placeholder="Reps"></div>
                 </div>
             </div>
 
@@ -610,7 +827,84 @@
         <!-- SUNDAY: REST DAY -->
         <div id="day_sun" class="day-container">
             <h2>Sun: Active Recovery</h2>
+            <div class="burn-card" data-day="day_sun" data-met="2.0" data-default-mins="20">
+                <div class="burn-header">
+                    <div class="burn-title">🔥 Est. Burn (218 lbs)</div>
+                    <div class="burn-readout"><span class="burn-kcal">0</span> kcal</div>
+                </div>
+                <div class="burn-controls">
+                    <button class="timer-btn" onclick="toggleDayTimer('day_sun', this)">Start Timer</button>
+                    <button class="timer-btn secondary-btn" onclick="resetDayTimer('day_sun')">Reset</button>
+                    <label class="burn-mins-wrap">Mins: <input type="number" min="0" max="240" value="20" class="burn-mins-input" oninput="syncBurnFromMins('day_sun', this.value)"></label>
+                </div>
+                <div class="burn-note">Timer: <span class="timer-clock">00:00</span> · Light recovery walk / stretch (2.0 MET)</div>
+            </div>
             <div class="warmup-card"><h3>Rest Day</h3>Prep for the week ahead. Hydrate, eat well, and rest up.</div>
+        </div>
+    </div>
+
+    <!-- NUTRITION VIEW -->
+    <div id="nutrition-view" class="main-view">
+        <h2>Daily Cut & Filipino Food</h2>
+
+        <div class="exercise-card">
+            <div class="macro-grid">
+                <div class="macro-box">
+                    <div class="macro-label">Food / Target</div>
+                    <div class="macro-val"><span id="nut-eaten">0</span> / <span id="nut-target">2150</span> kcal</div>
+                </div>
+                <div class="macro-box">
+                    <div class="macro-label">Protein / Goal</div>
+                    <div class="macro-val"><span id="nut-protein">0</span> / <span id="nut-pgoal">190</span>g</div>
+                </div>
+                <div class="macro-box">
+                    <div class="macro-label">Workout Burn Today</div>
+                    <div class="macro-val"><span id="nut-burn">0</span> kcal</div>
+                </div>
+                <div class="macro-box">
+                    <div class="macro-label">Est. Daily Deficit</div>
+                    <div class="macro-val"><span id="nut-deficit">0</span> kcal</div>
+                </div>
+            </div>
+            <div class="form-grid two-col">
+                <input type="number" id="target-cal-input" class="dark-input" value="2150" placeholder="Target kcal" onchange="updateTargets()">
+                <input type="number" id="target-pro-input" class="dark-input" value="190" placeholder="Target protein (g)" onchange="updateTargets()">
+            </div>
+        </div>
+
+        <div class="exercise-card">
+            <div style="color: var(--primary); font-weight: bold; font-size: 16px; margin-bottom: 10px;">🇵🇭 Quick-Add Filipino & Staple Dishes</div>
+            <select id="filipino-preset-select" class="dark-select"></select>
+            <div class="form-grid two-col">
+                <input type="number" id="preset-servings" class="dark-input" value="1" min="0.25" step="0.25" placeholder="Servings">
+                <button class="small-btn" style="margin-top: 0;" onclick="addPresetFood()">+ Log Dish</button>
+            </div>
+        </div>
+
+        <div class="exercise-card">
+            <div style="color: var(--primary); font-weight: bold; font-size: 16px; margin-bottom: 10px;">🍲 Batch Pot Calculator & Custom Dish</div>
+            <input type="text" id="pot-name" class="dark-input" placeholder="Dish name (e.g., Family Pork Sinigang)">
+            <div class="form-grid">
+                <input type="number" id="pot-total-cal" class="dark-input" placeholder="Pot kcal">
+                <input type="number" id="pot-total-pro" class="dark-input" placeholder="Pot protein (g)">
+                <input type="number" id="pot-servings" class="dark-input" value="4" min="1" step="0.5" placeholder="Servings">
+            </div>
+            <button class="small-btn" onclick="saveAndLogBatchPot()">Save to My Dishes & Log 1 Serving</button>
+        </div>
+
+        <div class="exercise-card">
+            <div style="color: var(--primary); font-weight: bold; font-size: 16px; margin-bottom: 10px;">➕ Custom Meal Entry</div>
+            <input type="text" id="custom-meal-name" class="dark-input" placeholder="Meal / snack name">
+            <div class="form-grid two-col">
+                <input type="number" id="custom-meal-cal" class="dark-input" placeholder="Calories (kcal)">
+                <input type="number" id="custom-meal-pro" class="dark-input" placeholder="Protein (g)">
+            </div>
+            <button class="small-btn" onclick="addCustomMeal()">+ Add Meal</button>
+        </div>
+
+        <div class="exercise-card">
+            <div style="color: var(--primary); font-weight: bold; font-size: 16px; margin-bottom: 8px;">Today's Food Log</div>
+            <div id="today-food-list"></div>
         </div>
     </div>
 
@@ -623,11 +917,269 @@
 
     <nav class="bottom-nav">
         <button class="nav-btn active" onclick="switchMainView('workouts-view', this)">🏋️‍♂️<br>Workouts</button>
+        <button class="nav-btn" onclick="switchMainView('nutrition-view', this); renderNutrition();">🍽️<br>Nutrition</button>
         <button class="nav-btn" onclick="switchMainView('history-view', this); renderHistory();">📅<br>History</button>
     </nav>
 
     <script>
-        // Data Storage Helper
+        const USER_WEIGHT_KG = 218 * 0.453592;
+        const BASELINE_NON_EXERCISE_KCAL = 2350;
+        const dayTimers = {};
+
+        const DEFAULT_FILIPINO_DISHES = [
+            { name: "Chicken Adobo (1 serving, thighs/leg)", cal: 370, pro: 31 },
+            { name: "Pork Adobo (1 serving, trimmed)", cal: 490, pro: 27 },
+            { name: "Pork Sinigang (1 bowl w/ veggies)", cal: 310, pro: 25 },
+            { name: "Chicken Tinola (1 bowl w/ papaya)", cal: 255, pro: 31 },
+            { name: "Bistek Tagalog (1 serving beef)", cal: 385, pro: 33 },
+            { name: "Pancit Bihon / Canton (1.5 cups)", cal: 370, pro: 17 },
+            { name: "Lumpiang Shanghai (4 pcs)", cal: 300, pro: 14 },
+            { name: "Steamed White Rice (1 cup cooked)", cal: 205, pro: 4 }
+        ];
+
+        function getTodayKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getNutritionState() {
+            try {
+                const raw = localStorage.getItem('hybridNutritionState');
+                const parsed = raw ? JSON.parse(raw) : {};
+                return {
+                    targetCal: parsed.targetCal || 2150,
+                    targetPro: parsed.targetPro || 190,
+                    customDishes: Array.isArray(parsed.customDishes) ? parsed.customDishes : [],
+                    logsByDate: parsed.logsByDate && typeof parsed.logsByDate === 'object' ? parsed.logsByDate : {}
+                };
+            } catch (e) {
+                return { targetCal: 2150, targetPro: 190, customDishes: [], logsByDate: {} };
+            }
+        }
+
+        function saveNutritionState(state) {
+            localStorage.setItem('hybridNutritionState', JSON.stringify(state));
+        }
+
+        function getTodayWorkoutBurn() {
+            const history = getSafeHistory();
+            const todayPrefix = new Date().toLocaleDateString();
+            let burn = 0;
+            history.forEach(entry => {
+                if (entry.date && entry.date.startsWith(todayPrefix) && typeof entry.estBurn === 'number') {
+                    burn += entry.estBurn;
+                }
+            });
+            return burn;
+        }
+
+        function populatePresetSelect() {
+            const sel = document.getElementById('filipino-preset-select');
+            if (!sel) return;
+            const state = getNutritionState();
+            const all = [...DEFAULT_FILIPINO_DISHES, ...state.customDishes];
+            sel.innerHTML = '';
+            all.forEach((dish, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = `${dish.name} — ${dish.cal} kcal | ${dish.pro}g P`;
+                sel.appendChild(opt);
+            });
+        }
+
+        window.updateTargets = function() {
+            const state = getNutritionState();
+            const c = parseInt(document.getElementById('target-cal-input').value) || 2150;
+            const p = parseInt(document.getElementById('target-pro-input').value) || 190;
+            state.targetCal = c;
+            state.targetPro = p;
+            saveNutritionState(state);
+            renderNutrition();
+        };
+
+        function appendFoodEntry(name, cal, pro) {
+            const state = getNutritionState();
+            const key = getTodayKey();
+            if (!state.logsByDate[key]) state.logsByDate[key] = [];
+            state.logsByDate[key].push({
+                id: Date.now() + Math.random(),
+                name: name,
+                cal: Math.round(cal),
+                pro: Math.round(pro)
+            });
+            saveNutritionState(state);
+            renderNutrition();
+        }
+
+        window.addPresetFood = function() {
+            const sel = document.getElementById('filipino-preset-select');
+            const servings = Math.max(0.25, parseFloat(document.getElementById('preset-servings').value) || 1);
+            const state = getNutritionState();
+            const all = [...DEFAULT_FILIPINO_DISHES, ...state.customDishes];
+            const dish = all[parseInt(sel.value, 10)];
+            if (!dish) return;
+            const label = servings === 1 ? dish.name : `${dish.name} (x${servings})`;
+            appendFoodEntry(label, dish.cal * servings, dish.pro * servings);
+        };
+
+        window.saveAndLogBatchPot = function() {
+            const name = (document.getElementById('pot-name').value || '').trim() || 'Homemade Pot Dish';
+            const totalCal = parseFloat(document.getElementById('pot-total-cal').value) || 0;
+            const totalPro = parseFloat(document.getElementById('pot-total-pro').value) || 0;
+            const servings = Math.max(1, parseFloat(document.getElementById('pot-servings').value) || 1);
+            if (totalCal <= 0) {
+                alert("Enter total pot calories first.");
+                return;
+            }
+            const perServingCal = Math.round(totalCal / servings);
+            const perServingPro = Math.round(totalPro / servings);
+
+            const state = getNutritionState();
+            state.customDishes.push({
+                name: `${name} (1 serving of ${servings})`,
+                cal: perServingCal,
+                pro: perServingPro
+            });
+            saveNutritionState(state);
+            populatePresetSelect();
+            appendFoodEntry(`${name} (1 serving)`, perServingCal, perServingPro);
+
+            document.getElementById('pot-name').value = '';
+            document.getElementById('pot-total-cal').value = '';
+            document.getElementById('pot-total-pro').value = '';
+        };
+
+        window.addCustomMeal = function() {
+            const name = (document.getElementById('custom-meal-name').value || '').trim() || 'Meal';
+            const cal = parseFloat(document.getElementById('custom-meal-cal').value) || 0;
+            const pro = parseFloat(document.getElementById('custom-meal-pro').value) || 0;
+            if (cal <= 0 && pro <= 0) {
+                alert("Enter calories or protein.");
+                return;
+            }
+            appendFoodEntry(name, cal, pro);
+            document.getElementById('custom-meal-name').value = '';
+            document.getElementById('custom-meal-cal').value = '';
+            document.getElementById('custom-meal-pro').value = '';
+        };
+
+        window.deleteFoodEntry = function(entryId) {
+            const state = getNutritionState();
+            const key = getTodayKey();
+            if (!state.logsByDate[key]) return;
+            state.logsByDate[key] = state.logsByDate[key].filter(item => item.id !== entryId);
+            saveNutritionState(state);
+            renderNutrition();
+        };
+
+        window.renderNutrition = function() {
+            populatePresetSelect();
+            const state = getNutritionState();
+            const key = getTodayKey();
+            const entries = state.logsByDate[key] || [];
+
+            document.getElementById('target-cal-input').value = state.targetCal;
+            document.getElementById('target-pro-input').value = state.targetPro;
+            document.getElementById('nut-target').textContent = state.targetCal;
+            document.getElementById('nut-pgoal').textContent = state.targetPro;
+
+            let eatenCal = 0;
+            let eatenPro = 0;
+            const listEl = document.getElementById('today-food-list');
+
+            if (entries.length === 0) {
+                listEl.innerHTML = '<div style="color: var(--text-muted); font-size: 14px;">No food logged yet today.</div>';
+            } else {
+                listEl.innerHTML = entries.map(item => {
+                    eatenCal += item.cal;
+                    eatenPro += item.pro;
+                    return `<div class="meal-item">
+                        <div>
+                            <div style="font-weight: bold; font-size: 14px;">${item.name}</div>
+                            <div style="color: var(--secondary); font-size: 13px;">${item.cal} kcal · ${item.pro}g protein</div>
+                        </div>
+                        <button class="del-btn" onclick="deleteFoodEntry(${item.id})">Remove</button>
+                    </div>`;
+                }).join('');
+            }
+
+            const workoutBurn = getTodayWorkoutBurn();
+            const totalBurnEst = BASELINE_NON_EXERCISE_KCAL + workoutBurn;
+            const netDeficit = totalBurnEst - eatenCal;
+
+            document.getElementById('nut-eaten').textContent = eatenCal;
+            document.getElementById('nut-protein').textContent = eatenPro;
+            document.getElementById('nut-burn').textContent = workoutBurn;
+            document.getElementById('nut-deficit').textContent = (netDeficit >= 0 ? '+' : '') + netDeficit;
+        };
+
+        function calcBurnKcal(met, mins) {
+            const m = Math.max(0, parseFloat(mins) || 0);
+            return Math.round(met * USER_WEIGHT_KG * (m / 60));
+        }
+
+        function formatClock(totalSeconds) {
+            const s = Math.max(0, Math.floor(totalSeconds));
+            const mins = Math.floor(s / 60);
+            const secs = s % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateBurnCardUI(dayId) {
+            const card = document.querySelector(`.burn-card[data-day="${dayId}"]`);
+            if (!card) return;
+            const met = parseFloat(card.dataset.met) || 4.0;
+            const minsInput = card.querySelector('.burn-mins-input');
+            const mins = Math.max(0, parseFloat(minsInput.value) || 0);
+            card.querySelector('.burn-kcal').textContent = calcBurnKcal(met, mins);
+            const st = dayTimers[dayId] || { elapsedSec: 0 };
+            card.querySelector('.timer-clock').textContent = formatClock(st.elapsedSec);
+        }
+
+        window.syncBurnFromMins = function(dayId, val) {
+            const card = document.querySelector(`.burn-card[data-day="${dayId}"]`);
+            if (!card) return;
+            const mins = Math.max(0, parseFloat(val) || 0);
+            if (!dayTimers[dayId]) dayTimers[dayId] = { elapsedSec: 0, intervalId: null };
+            dayTimers[dayId].elapsedSec = Math.round(mins * 60);
+            updateBurnCardUI(dayId);
+        };
+
+        window.toggleDayTimer = function(dayId, btn) {
+            if (!dayTimers[dayId]) dayTimers[dayId] = { elapsedSec: 0, intervalId: null };
+            const st = dayTimers[dayId];
+            if (st.intervalId) {
+                clearInterval(st.intervalId);
+                st.intervalId = null;
+                btn.textContent = "Start Timer";
+            } else {
+                btn.textContent = "Pause";
+                st.intervalId = setInterval(() => {
+                    st.elapsedSec += 1;
+                    const card = document.querySelector(`.burn-card[data-day="${dayId}"]`);
+                    if (card) {
+                        const minsInput = card.querySelector('.burn-mins-input');
+                        minsInput.value = (st.elapsedSec / 60).toFixed(1);
+                    }
+                    updateBurnCardUI(dayId);
+                }, 1000);
+            }
+        };
+
+        window.resetDayTimer = function(dayId) {
+            const card = document.querySelector(`.burn-card[data-day="${dayId}"]`);
+            if (!card) return;
+            if (dayTimers[dayId] && dayTimers[dayId].intervalId) {
+                clearInterval(dayTimers[dayId].intervalId);
+            }
+            const defMins = parseFloat(card.dataset.defaultMins) || 45;
+            dayTimers[dayId] = { elapsedSec: 0, intervalId: null };
+            const btn = card.querySelector('.timer-btn');
+            if (btn) btn.textContent = "Start Timer";
+            card.querySelector('.burn-mins-input').value = defMins;
+            updateBurnCardUI(dayId);
+        };
+
         function getSafeHistory() {
             try {
                 let data = localStorage.getItem('hybridWorkoutHistory');
@@ -637,16 +1189,16 @@
             }
         }
 
-        // Baseline Targets
         const exerciseBaselines = {
             "Barbell Hip Thrusts": { sets: 4, reps: "10", weight: "95" },
             "Landmine Squats": { sets: 4, reps: "10", weight: "45" },
             "Leg Extensions": { sets: 3, reps: "12", weight: "40" },
             "Standing Leg Curls": { sets: 3, reps: "12", weight: "30" },
             "Barbell Bench Press": { sets: 4, reps: "10", weight: "95" },
-            "Seated Barbell Press": { sets: 4, reps: "10", weight: "45" },
+            "Barbell Overhead Press": { sets: 4, reps: "10", weight: "45" },
             "Lat Pulldowns": { sets: 4, reps: "10", weight: "80" },
-            "Barbell Bent-Over Rows": { sets: 4, reps: "10", weight: "95" },
+            "Seated Cable Rows": { sets: 4, reps: "10", weight: "90" },
+            "Barbell Bent-Over Rows": { sets: 3, reps: "10", weight: "95" },
             "EZ Bar Front Raises": { sets: 3, reps: "12", weight: "30" },
             "EZ Bar Curls": { sets: 2, reps: "10", weight: "40" },
             "EZ Bar Skull Crushers": { sets: 2, reps: "10", weight: "40" },
@@ -658,16 +1210,13 @@
             "Seated Bicep Curls": { sets: 2, reps: "100", weight: "Light" },
             "Seated Rows": { sets: 3, reps: "15", weight: "Medium/Heavy" },
             "Steady State Cardio": { sets: 1, reps: "30", weight: "Zone 2" },
-            "Pull-ups": { sets: 3, reps: "8", weight: "BW" },
             "Push-ups": { sets: 3, reps: "15", weight: "BW" },
             "Dumbbell Lateral Raises": { sets: 3, reps: "12", weight: "15" },
             "Bodyweight Calf Raises": { sets: 3, reps: "20", weight: "BW" }
         };
 
-        // Reformer Tension Scale Array for Progression Logic
         const reformerTensions = ["Light", "Light/Medium", "Medium", "Medium/Heavy", "Heavy"];
 
-        // Navigation UI
         window.switchMainView = function(viewId, btnElement) {
             try {
                 document.querySelectorAll('.main-view').forEach(el => el.classList.remove('active'));
@@ -689,10 +1238,10 @@
                 activeDay.querySelectorAll('.exercise-title-input').forEach(input => {
                     updateSmartCoach(input);
                 });
+                updateBurnCardUI(dayId);
             } catch(e) { console.error(e); }
         }
 
-        // Dynamic Set Rows
         window.addSet = function(btnElement) {
             try {
                 const setsContainer = btnElement.closest('.exercise-card').querySelector('.sets-container');
@@ -727,7 +1276,6 @@
             } catch(e) { console.error(e); }
         }
 
-        // Advanced Smart Coach - Whole Workout Analysis
         window.updateSmartCoach = function(inputElement) {
             try {
                 const card = inputElement.closest('.exercise-card');
@@ -754,7 +1302,6 @@
                     let minReps = Infinity;
                     let setsCompleted = lastSession.completedSets;
                     
-                    // Scan all sets to find the baseline weight and the lowest rep count achieved
                     if (lastSession.setsData && lastSession.setsData.length > 0) {
                         weightToUse = lastSession.setsData[0].weight || "";
                         lastSession.setsData.forEach(set => {
@@ -770,12 +1317,11 @@
                     let isIron = weightToUse.includes('lbs') || !isNaN(numWeight);
                     
                     if (isIron && !isNaN(numWeight)) {
-                        // IRON LOGIC
                         if (setsCompleted >= targetSets && minReps >= targetReps) {
                             let nextWeight = numWeight + 5; 
                             coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> You nailed ${targetReps}+ reps across ALL ${setsCompleted} sets! <strong>Action:</strong> Increase to <strong>${nextWeight} lbs</strong>.`;
                             weightInputs.forEach(input => input.value = nextWeight);
-                            repsInputs.forEach(input => input.value = ""); // Blank so they have to work for it
+                            repsInputs.forEach(input => input.value = ""); 
                         } else if (setsCompleted < targetSets) {
                              coachDiv.innerHTML = `<strong>📈 Smart Coach:</strong> Last time you only finished ${setsCompleted}/${targetSets} sets at ${numWeight} lbs. <strong>Action:</strong> Stay at <strong>${numWeight} lbs</strong> and complete all sets!`;
                              weightInputs.forEach(input => input.value = numWeight);
@@ -786,7 +1332,6 @@
                             repsInputs.forEach(input => input.value = minReps + 1 > targetReps ? targetReps : minReps + 1);
                         }
                     } else {
-                        // REFORMER / BW LOGIC (Categorical Scale)
                         let cleanTension = String(weightToUse).replace('Springs', '').trim();
                         let currentTensionIndex = reformerTensions.indexOf(cleanTension);
                         
@@ -827,7 +1372,6 @@
             } catch(e) { console.error("Smart Coach Error:", e); }
         }
 
-        // Save Data with Independent Sets
         window.saveWorkout = function(containerId, dayName) {
             try {
                 const container = document.getElementById(containerId);
@@ -861,21 +1405,25 @@
                     return;
                 }
 
+                const burnCard = container.querySelector('.burn-card');
+                const minsVal = burnCard ? (parseFloat(burnCard.querySelector('.burn-mins-input').value) || 0) : 0;
+                const metVal = burnCard ? (parseFloat(burnCard.dataset.met) || 4.0) : 4.0;
+                const estBurn = calcBurnKcal(metVal, minsVal);
+
                 const history = getSafeHistory();
                 const now = new Date();
                 const dateStr = now.toLocaleDateString() + ' @ ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
 
-                history.unshift({ date: dateStr, dayName: dayName, exercises: exercises });
+                history.unshift({ date: dateStr, dayName: dayName, estBurn: estBurn, durationMins: minsVal, exercises: exercises });
                 localStorage.setItem('hybridWorkoutHistory', JSON.stringify(history));
 
-                alert("Workout Logged! Smart Coach is updated for next time.");
+                alert(`Workout Logged! Est. burn: ${estBurn} kcal (${minsVal} mins). Smart Coach updated.`);
 
                 container.querySelectorAll('.set-checkbox').forEach(cb => cb.classList.remove('checked'));
                 container.querySelectorAll('.exercise-title-input').forEach(input => updateSmartCoach(input));
             } catch(e) { console.error(e); alert("Error saving data."); }
         }
 
-        // Render Independent Sets in History
         window.renderHistory = function() {
             try {
                 const container = document.getElementById('history-content');
@@ -888,9 +1436,13 @@
 
                 let html = '';
                 history.forEach(entry => {
+                    const burnLine = (typeof entry.estBurn === 'number')
+                        ? `<div style="font-size: 13px; margin-bottom: 10px; color: var(--secondary); font-weight: bold;">🔥 Est. Burn: ${entry.estBurn} kcal (${entry.durationMins || 0} mins)</div>`
+                        : '';
                     html += `<div class="exercise-card">
                                 <div style="color: var(--primary); font-weight: bold; font-size: 18px;">${entry.dayName}</div>
-                                <div style="font-size: 12px; margin-bottom: 10px; color: var(--text-muted);">${entry.date}</div>`;
+                                <div style="font-size: 12px; margin-bottom: 6px; color: var(--text-muted);">${entry.date}</div>
+                                ${burnLine}`;
                     
                     entry.exercises.forEach(ex => {
                         let exHtml = `<strong>${ex.title}</strong><br>`;
@@ -902,7 +1454,6 @@
                                 exHtml += `<span style="color: var(--secondary); display: block; font-size: 13px; margin-top: 4px;">Set ${idx+1}: ${w} | ${r}</span>`;
                             });
                         } else {
-                            // Backwards compatibility for old logs
                             const w = ex.weight ? `${ex.weight}` : '-';
                             const r = ex.reps ? `${ex.reps} reps` : '-';
                             const s = ex.completedSets ? `${ex.completedSets} sets done` : '0 sets done';
@@ -927,6 +1478,10 @@
 
         window.onload = () => {
             try {
+                document.querySelectorAll('.burn-card').forEach(card => {
+                    updateBurnCardUI(card.dataset.day);
+                });
+                renderNutrition();
                 const day_mon = document.getElementById('day_mon');
                 if(day_mon) {
                     day_mon.querySelectorAll('.exercise-title-input').forEach(input => updateSmartCoach(input));
