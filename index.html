@@ -253,6 +253,9 @@
         .form-grid.two-col {
             grid-template-columns: repeat(2, 1fr);
         }
+        .form-grid.dish-meta {
+            grid-template-columns: 2fr 1fr;
+        }
         .dark-input, .dark-select, .dark-textarea {
             width: 100%;
             box-sizing: border-box;
@@ -355,12 +358,39 @@
             border-bottom: 1px solid #333;
             gap: 10px;
         }
+        .meal-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .qty-btn {
+            background-color: #333;
+            border: 1px solid #555;
+            color: #ffffff;
+            border-radius: 5px;
+            width: 28px;
+            height: 28px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-badge {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--primary);
+            min-width: 26px;
+            text-align: center;
+        }
         .del-btn {
             background-color: transparent;
             border: 1px solid var(--danger);
             color: var(--danger);
             border-radius: 5px;
-            padding: 5px 10px;
+            padding: 5px 9px;
             font-size: 12px;
             font-weight: bold;
             cursor: pointer;
@@ -957,15 +987,18 @@
 
         <div class="exercise-card">
             <div style="color: var(--primary); font-weight: bold; font-size: 16px; margin-bottom: 8px;">⚡ Type a Dish or What's in It</div>
-            <textarea id="smart-dish-input" class="dark-textarea" placeholder="Example: Chicken adobo with 1 cup steamed white rice and 2 eggs&#10;Or: Pork sinigang, 200g pork shoulder, 1 cup sayote" oninput="onSmartDishTextChanged()"></textarea>
-            <input type="text" id="smart-dish-label" class="dark-input" placeholder="Optional dish name (e.g., Dinner Bowl)">
+            <textarea id="smart-dish-input" class="dark-textarea" placeholder="Example: 2 cheeseburgers and fries, or Chicken adobo with 1 cup steamed rice&#10;Or: 8oz steak, 1 cup pasta, 2 eggs, 1 protein shake" oninput="onSmartDishTextChanged()"></textarea>
+            <div class="form-grid dish-meta">
+                <input type="text" id="smart-dish-label" class="dark-input" placeholder="Optional dish name (e.g., Lunch Bowl)">
+                <input type="number" id="smart-dish-qty" class="dark-input" value="1" min="0.25" step="0.25" placeholder="Qty" aria-label="Dish Quantity" oninput="updateSmartDishTotalsBanner()">
+            </div>
 
             <div class="calc-preview">
-                <span>Auto-Calculated Total:</span>
+                <span>Total (<span id="smart-qty-display">1</span>×):</span>
                 <strong><span id="smart-out-kcal">0</span> kcal · <span id="smart-out-pro">0</span>g protein</strong>
             </div>
 
-            <div id="smart-breakdown-list" class="breakdown-box">Type a dish or ingredients above to see and tweak the breakdown.</div>
+            <div id="smart-breakdown-list" class="breakdown-box">Type any Filipino or non-Filipino dish/ingredients above to see and tweak the breakdown.</div>
 
             <button class="small-btn" onclick="logSmartDishToToday()">+ Log Dish to Today</button>
             <button class="small-btn purple" onclick="saveSmartDishPreset()">Save Dish to Quick List</button>
@@ -997,6 +1030,7 @@
         let currentParsedItems = [];
 
         const FOOD_DB = [
+            // Filipino dishes & ingredients
             { keys: ["chicken adobo"], name: "Chicken Adobo", kcal100g: 185, pro100g: 15.5, unitGrams: { g: 1, oz: 28.35, cup: 200, tbsp: 18, pcs: 220 }, defaultUnit: "pcs" },
             { keys: ["pork adobo"], name: "Pork Adobo", kcal100g: 245, pro100g: 13.5, unitGrams: { g: 1, oz: 28.35, cup: 200, tbsp: 18, pcs: 200 }, defaultUnit: "pcs" },
             { keys: ["sinigang", "pork sinigang"], name: "Pork Sinigang", kcal100g: 95, pro100g: 8.0, unitGrams: { g: 1, oz: 28.35, cup: 320, tbsp: 20, pcs: 320 }, defaultUnit: "cup" },
@@ -1004,19 +1038,62 @@
             { keys: ["bistek", "bistek tagalog"], name: "Bistek Tagalog", kcal100g: 190, pro100g: 16.5, unitGrams: { g: 1, oz: 28.35, cup: 200, tbsp: 18, pcs: 200 }, defaultUnit: "pcs" },
             { keys: ["pancit", "pancit bihon", "pancit canton"], name: "Pancit Bihon / Canton", kcal100g: 155, pro100g: 7.1, unitGrams: { g: 1, oz: 28.35, cup: 160, tbsp: 15, pcs: 240 }, defaultUnit: "cup" },
             { keys: ["lumpia", "lumpiang shanghai", "shanghai"], name: "Lumpiang Shanghai", kcal100g: 235, pro100g: 11.7, unitGrams: { g: 1, oz: 28.35, cup: 160, tbsp: 20, pcs: 32 }, defaultUnit: "pcs" },
-            { keys: ["chicken breast"], name: "Chicken Breast", kcal100g: 120, pro100g: 22.5, unitGrams: { g: 1, oz: 28.35, cup: 140, tbsp: 17.5, pcs: 170 }, defaultUnit: "g" },
-            { keys: ["chicken thigh", "chicken thighs", "chicken"], name: "Chicken Thighs", kcal100g: 179, pro100g: 20.0, unitGrams: { g: 1, oz: 28.35, cup: 140, tbsp: 17.5, pcs: 115 }, defaultUnit: "g" },
-            { keys: ["pork belly"], name: "Pork Belly", kcal100g: 518, pro100g: 9.3, unitGrams: { g: 1, oz: 28.35, cup: 225, tbsp: 28, pcs: 85 }, defaultUnit: "g" },
-            { keys: ["pork shoulder", "kasim", "pork"], name: "Pork Shoulder", kcal100g: 232, pro100g: 19.6, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 19, pcs: 120 }, defaultUnit: "g" },
-            { keys: ["beef", "steak", "chuck"], name: "Beef", kcal100g: 215, pro100g: 20.5, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 19, pcs: 140 }, defaultUnit: "g" },
-            { keys: ["shrimp", "prawns"], name: "Shrimp", kcal100g: 85, pro100g: 20.1, unitGrams: { g: 1, oz: 28.35, cup: 145, tbsp: 18, pcs: 14 }, defaultUnit: "g" },
-            { keys: ["egg", "eggs"], name: "Whole Eggs", kcal100g: 143, pro100g: 12.6, unitGrams: { g: 1, oz: 28.35, cup: 243, tbsp: 15, pcs: 50 }, defaultUnit: "pcs" },
-            { keys: ["cauliflower rice", "cauli rice"], name: "Cauliflower Rice", kcal100g: 25, pro100g: 1.9, unitGrams: { g: 1, oz: 28.35, cup: 113, tbsp: 7, pcs: 113 }, defaultUnit: "cup" },
-            { keys: ["rice", "white rice", "jasmine rice", "sinangag", "garlic rice"], name: "Steamed Rice", kcal100g: 130, pro100g: 2.7, unitGrams: { g: 1, oz: 28.35, cup: 158, tbsp: 10, pcs: 158 }, defaultUnit: "cup" },
             { keys: ["coconut milk", "gata"], name: "Coconut Milk (Gata)", kcal100g: 197, pro100g: 2.0, unitGrams: { g: 1, oz: 28.35, cup: 240, tbsp: 15, pcs: 240 }, defaultUnit: "cup" },
-            { keys: ["oil", "olive oil", "avocado oil"], name: "Cooking Oil", kcal100g: 884, pro100g: 0.0, unitGrams: { g: 1, oz: 28.35, cup: 218, tbsp: 13.6, pcs: 13.6 }, defaultUnit: "tbsp" },
             { keys: ["soy sauce", "toyo"], name: "Soy Sauce", kcal100g: 53, pro100g: 8.1, unitGrams: { g: 1, oz: 28.35, cup: 255, tbsp: 16, pcs: 16 }, defaultUnit: "tbsp" },
-            { keys: ["sayote", "papaya", "kangkong", "veggies", "vegetables"], name: "Veggies (Sayote/Papaya/Kangkong)", kcal100g: 24, pro100g: 1.2, unitGrams: { g: 1, oz: 28.35, cup: 120, tbsp: 8, pcs: 120 }, defaultUnit: "cup" }
+            { keys: ["sayote", "papaya", "kangkong"], name: "Sayote / Papaya / Kangkong", kcal100g: 24, pro100g: 1.2, unitGrams: { g: 1, oz: 28.35, cup: 120, tbsp: 8, pcs: 120 }, defaultUnit: "cup" },
+
+            // Non-Filipino meals, fast casual & restaurant dishes
+            { keys: ["cheeseburger", "double cheeseburger", "bacon cheeseburger"], name: "Cheeseburger", kcal100g: 263, pro100g: 14.8, unitGrams: { g: 1, oz: 28.35, cup: 180, tbsp: 15, pcs: 200 }, defaultUnit: "pcs" },
+            { keys: ["hamburger", "burger"], name: "Hamburger", kcal100g: 254, pro100g: 13.3, unitGrams: { g: 1, oz: 28.35, cup: 180, tbsp: 15, pcs: 185 }, defaultUnit: "pcs" },
+            { keys: ["pepperoni pizza", "cheese pizza", "pizza"], name: "Pizza Slice", kcal100g: 266, pro100g: 11.4, unitGrams: { g: 1, oz: 28.35, cup: 120, tbsp: 15, pcs: 110 }, defaultUnit: "pcs" },
+            { keys: ["burrito bowl", "chicken bowl", "chipotle bowl"], name: "Chicken Burrito Bowl", kcal100g: 145, pro100g: 10.5, unitGrams: { g: 1, oz: 28.35, cup: 250, tbsp: 15, pcs: 450 }, defaultUnit: "pcs" },
+            { keys: ["burrito", "beef burrito", "chicken burrito"], name: "Burrito", kcal100g: 206, pro100g: 9.5, unitGrams: { g: 1, oz: 28.35, cup: 220, tbsp: 15, pcs: 320 }, defaultUnit: "pcs" },
+            { keys: ["taco", "tacos"], name: "Taco", kcal100g: 226, pro100g: 9.8, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 15, pcs: 85 }, defaultUnit: "pcs" },
+            { keys: ["chicken wings", "buffalo wings", "wings"], name: "Chicken Wings", kcal100g: 290, pro100g: 20.5, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 15, pcs: 35 }, defaultUnit: "pcs" },
+            { keys: ["french fries", "fries"], name: "French Fries", kcal100g: 312, pro100g: 3.4, unitGrams: { g: 1, oz: 28.35, cup: 117, tbsp: 10, pcs: 117 }, defaultUnit: "cup" },
+            { keys: ["mac and cheese", "mac & cheese"], name: "Mac and Cheese", kcal100g: 164, pro100g: 6.4, unitGrams: { g: 1, oz: 28.35, cup: 200, tbsp: 15, pcs: 200 }, defaultUnit: "cup" },
+            { keys: ["spaghetti", "pasta", "marinara", "penne"], name: "Cooked Pasta", kcal100g: 158, pro100g: 5.8, unitGrams: { g: 1, oz: 28.35, cup: 140, tbsp: 12, pcs: 140 }, defaultUnit: "cup" },
+            { keys: ["lasagna"], name: "Lasagna", kcal100g: 135, pro100g: 7.8, unitGrams: { g: 1, oz: 28.35, cup: 220, tbsp: 15, pcs: 250 }, defaultUnit: "pcs" },
+            { keys: ["grilled cheese", "sandwich", "turkey sandwich"], name: "Sandwich", kcal100g: 250, pro100g: 12.0, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 15, pcs: 160 }, defaultUnit: "pcs" },
+            { keys: ["caesar salad", "chicken salad", "salad"], name: "Salad w/ Dressing", kcal100g: 95, pro100g: 4.5, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 15, pcs: 250 }, defaultUnit: "cup" },
+
+            // Proteins & Dairy
+            { keys: ["chicken breast", "grilled chicken"], name: "Chicken Breast", kcal100g: 120, pro100g: 22.5, unitGrams: { g: 1, oz: 28.35, cup: 140, tbsp: 17.5, pcs: 170 }, defaultUnit: "g" },
+            { keys: ["chicken thigh", "chicken thighs", "chicken"], name: "Chicken Thighs", kcal100g: 179, pro100g: 20.0, unitGrams: { g: 1, oz: 28.35, cup: 140, tbsp: 17.5, pcs: 115 }, defaultUnit: "g" },
+            { keys: ["ground turkey", "turkey breast", "turkey"], name: "Turkey / Ground Turkey", kcal100g: 149, pro100g: 20.2, unitGrams: { g: 1, oz: 28.35, cup: 140, tbsp: 17.5, pcs: 115 }, defaultUnit: "oz" },
+            { keys: ["ground beef", "lean beef"], name: "Ground Beef (90/10)", kcal100g: 176, pro100g: 20.0, unitGrams: { g: 1, oz: 28.35, cup: 140, tbsp: 17.5, pcs: 115 }, defaultUnit: "oz" },
+            { keys: ["ribeye", "sirloin", "ny strip", "steak", "beef", "chuck"], name: "Steak / Beef", kcal100g: 215, pro100g: 20.5, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 19, pcs: 225 }, defaultUnit: "oz" },
+            { keys: ["salmon"], name: "Salmon Fillet", kcal100g: 208, pro100g: 20.4, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 18, pcs: 170 }, defaultUnit: "oz" },
+            { keys: ["tuna", "canned tuna"], name: "Tuna", kcal100g: 116, pro100g: 25.5, unitGrams: { g: 1, oz: 28.35, cup: 145, tbsp: 18, pcs: 140 }, defaultUnit: "pcs" },
+            { keys: ["pork belly"], name: "Pork Belly", kcal100g: 518, pro100g: 9.3, unitGrams: { g: 1, oz: 28.35, cup: 225, tbsp: 28, pcs: 85 }, defaultUnit: "g" },
+            { keys: ["pork chop", "pork shoulder", "kasim", "pork"], name: "Pork Chop / Shoulder", kcal100g: 232, pro100g: 19.6, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 19, pcs: 150 }, defaultUnit: "oz" },
+            { keys: ["bacon"], name: "Bacon Slice", kcal100g: 541, pro100g: 37.0, unitGrams: { g: 1, oz: 28.35, cup: 100, tbsp: 10, pcs: 8 }, defaultUnit: "pcs" },
+            { keys: ["sausage", "breakfast sausage"], name: "Sausage Link", kcal100g: 301, pro100g: 13.0, unitGrams: { g: 1, oz: 28.35, cup: 140, tbsp: 15, pcs: 68 }, defaultUnit: "pcs" },
+            { keys: ["shrimp", "prawns"], name: "Shrimp", kcal100g: 85, pro100g: 20.1, unitGrams: { g: 1, oz: 28.35, cup: 145, tbsp: 18, pcs: 14 }, defaultUnit: "g" },
+            { keys: ["egg whites", "egg white"], name: "Egg Whites", kcal100g: 52, pro100g: 10.9, unitGrams: { g: 1, oz: 28.35, cup: 243, tbsp: 15, pcs: 33 }, defaultUnit: "pcs" },
+            { keys: ["egg", "eggs"], name: "Whole Eggs", kcal100g: 143, pro100g: 12.6, unitGrams: { g: 1, oz: 28.35, cup: 243, tbsp: 15, pcs: 50 }, defaultUnit: "pcs" },
+            { keys: ["protein shake", "whey", "protein powder"], name: "Whey Protein Scoop", kcal100g: 375, pro100g: 75.0, unitGrams: { g: 1, oz: 28.35, cup: 120, tbsp: 10, pcs: 32 }, defaultUnit: "pcs" },
+            { keys: ["greek yogurt", "yogurt"], name: "Greek Yogurt (Nonfat)", kcal100g: 59, pro100g: 10.3, unitGrams: { g: 1, oz: 28.35, cup: 227, tbsp: 15, pcs: 170 }, defaultUnit: "cup" },
+            { keys: ["cottage cheese"], name: "Cottage Cheese (Lowfat)", kcal100g: 82, pro100g: 11.0, unitGrams: { g: 1, oz: 28.35, cup: 226, tbsp: 15, pcs: 226 }, defaultUnit: "cup" },
+            { keys: ["cheddar", "mozzarella", "cheese"], name: "Cheese", kcal100g: 402, pro100g: 25.0, unitGrams: { g: 1, oz: 28.35, cup: 113, tbsp: 7, pcs: 28 }, defaultUnit: "pcs" },
+            { keys: ["milk", "whole milk"], name: "Milk", kcal100g: 61, pro100g: 3.2, unitGrams: { g: 1, oz: 28.35, cup: 244, tbsp: 15, pcs: 244 }, defaultUnit: "cup" },
+
+            // Carbs, Fruits, Veggies & Fats
+            { keys: ["cauliflower rice", "cauli rice"], name: "Cauliflower Rice", kcal100g: 25, pro100g: 1.9, unitGrams: { g: 1, oz: 28.35, cup: 113, tbsp: 7, pcs: 113 }, defaultUnit: "cup" },
+            { keys: ["brown rice"], name: "Brown Rice (cooked)", kcal100g: 112, pro100g: 2.3, unitGrams: { g: 1, oz: 28.35, cup: 195, tbsp: 12, pcs: 195 }, defaultUnit: "cup" },
+            { keys: ["rice", "white rice", "jasmine rice", "sinangag", "garlic rice"], name: "Steamed Rice", kcal100g: 130, pro100g: 2.7, unitGrams: { g: 1, oz: 28.35, cup: 158, tbsp: 10, pcs: 158 }, defaultUnit: "cup" },
+            { keys: ["oatmeal", "oats"], name: "Oatmeal (cooked)", kcal100g: 71, pro100g: 2.5, unitGrams: { g: 1, oz: 28.35, cup: 234, tbsp: 15, pcs: 234 }, defaultUnit: "cup" },
+            { keys: ["bread", "toast", "sourdough", "bagel"], name: "Bread Slice", kcal100g: 265, pro100g: 9.0, unitGrams: { g: 1, oz: 28.35, cup: 60, tbsp: 10, pcs: 32 }, defaultUnit: "pcs" },
+            { keys: ["tortilla", "wrap"], name: "Flour Tortilla", kcal100g: 312, pro100g: 8.2, unitGrams: { g: 1, oz: 28.35, cup: 80, tbsp: 10, pcs: 49 }, defaultUnit: "pcs" },
+            { keys: ["sweet potato"], name: "Sweet Potato", kcal100g: 90, pro100g: 2.0, unitGrams: { g: 1, oz: 28.35, cup: 200, tbsp: 12, pcs: 130 }, defaultUnit: "pcs" },
+            { keys: ["potato", "potatoes", "mashed potatoes"], name: "Potato", kcal100g: 87, pro100g: 1.9, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 12, pcs: 170 }, defaultUnit: "pcs" },
+            { keys: ["banana"], name: "Banana", kcal100g: 89, pro100g: 1.1, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 15, pcs: 118 }, defaultUnit: "pcs" },
+            { keys: ["apple"], name: "Apple", kcal100g: 52, pro100g: 0.3, unitGrams: { g: 1, oz: 28.35, cup: 125, tbsp: 15, pcs: 182 }, defaultUnit: "pcs" },
+            { keys: ["avocado"], name: "Avocado", kcal100g: 160, pro100g: 2.0, unitGrams: { g: 1, oz: 28.35, cup: 150, tbsp: 15, pcs: 150 }, defaultUnit: "pcs" },
+            { keys: ["peanut butter", "almond butter"], name: "Peanut Butter", kcal100g: 588, pro100g: 25.0, unitGrams: { g: 1, oz: 28.35, cup: 258, tbsp: 16, pcs: 16 }, defaultUnit: "tbsp" },
+            { keys: ["butter"], name: "Butter", kcal100g: 717, pro100g: 0.9, unitGrams: { g: 1, oz: 28.35, cup: 227, tbsp: 14.2, pcs: 14.2 }, defaultUnit: "tbsp" },
+            { keys: ["oil", "olive oil", "avocado oil"], name: "Cooking Oil", kcal100g: 884, pro100g: 0.0, unitGrams: { g: 1, oz: 28.35, cup: 218, tbsp: 13.6, pcs: 13.6 }, defaultUnit: "tbsp" },
+            { keys: ["broccoli", "asparagus", "green beans", "spinach", "veggies", "vegetables"], name: "Green Vegetables", kcal100g: 34, pro100g: 2.8, unitGrams: { g: 1, oz: 28.35, cup: 91, tbsp: 8, pcs: 91 }, defaultUnit: "cup" }
         ];
 
         function getTodayKey() {
@@ -1085,7 +1162,7 @@
             else if (/\b(oz|ounces?)\b/i.test(segmentText)) unit = "oz";
             else if (/\b(cups?|cup)\b/i.test(segmentText)) unit = "cup";
             else if (/\b(tbsp|tbsps|tablespoons?)\b/i.test(segmentText)) unit = "tbsp";
-            else if (/\b(pcs?|pc|pieces?|eggs?|thighs?|links?|rolls?|servings?)\b/i.test(segmentText)) unit = "pcs";
+            else if (/\b(pcs?|pc|pieces?|slices?|eggs?|thighs?|links?|rolls?|scoops?|servings?|burgers?)\b/i.test(segmentText)) unit = "pcs";
             else if (!qtyMatch && foodMatch) {
                 unit = foodMatch.defaultUnit || "pcs";
             } else if (!qtyMatch) {
@@ -1136,18 +1213,33 @@
             return items;
         }
 
+        function getDishMultiplier() {
+            const el = document.getElementById('smart-dish-qty');
+            const val = el ? parseFloat(el.value) : 1;
+            return val > 0 ? val : 1;
+        }
+
         function computeParsedTotals() {
-            let totalKcal = 0;
-            let totalPro = 0;
+            const mult = getDishMultiplier();
+            let baseKcal = 0;
+            let basePro = 0;
             currentParsedItems.forEach(item => {
-                totalKcal += Math.max(0, parseFloat(item.kcal) || 0);
-                totalPro += Math.max(0, parseFloat(item.pro) || 0);
+                baseKcal += Math.max(0, parseFloat(item.kcal) || 0);
+                basePro += Math.max(0, parseFloat(item.pro) || 0);
             });
-            return { totalKcal: Math.round(totalKcal), totalPro: Math.round(totalPro) };
+            return {
+                mult,
+                baseKcal: Math.round(baseKcal),
+                basePro: Math.round(basePro),
+                totalKcal: Math.round(baseKcal * mult),
+                totalPro: Math.round(basePro * mult)
+            };
         }
 
         function updateSmartDishTotalsBanner() {
-            const { totalKcal, totalPro } = computeParsedTotals();
+            const { mult, totalKcal, totalPro } = computeParsedTotals();
+            const qtySpan = document.getElementById('smart-qty-display');
+            if (qtySpan) qtySpan.textContent = mult;
             document.getElementById('smart-out-kcal').textContent = totalKcal;
             document.getElementById('smart-out-pro').textContent = totalPro;
         }
@@ -1155,7 +1247,7 @@
         function renderSmartBreakdownRows() {
             const box = document.getElementById('smart-breakdown-list');
             if (!currentParsedItems.length) {
-                box.innerHTML = 'Type a dish or ingredients above to see and tweak the breakdown.';
+                box.innerHTML = 'Type any Filipino or non-Filipino dish/ingredients above to see and tweak the breakdown.';
                 updateSmartDishTotalsBanner();
                 return;
             }
@@ -1213,33 +1305,66 @@
             renderNutrition();
         };
 
-        function appendFoodEntry(name, cal, pro) {
+        function appendFoodEntry(name, unitCal, unitPro, qty = 1) {
             const state = getNutritionState();
             const key = getTodayKey();
             if (!state.logsByDate[key]) state.logsByDate[key] = [];
+            const q = qty > 0 ? qty : 1;
+            const uCal = Math.round(unitCal);
+            const uPro = Math.round(unitPro);
             state.logsByDate[key].push({
                 id: Date.now() + Math.random(),
                 name: name,
-                cal: Math.round(cal),
-                pro: Math.round(pro)
+                qty: q,
+                unitCal: uCal,
+                unitPro: uPro,
+                cal: Math.round(uCal * q),
+                pro: Math.round(uPro * q)
             });
             saveNutritionState(state);
             renderNutrition();
         }
 
+        window.adjustLoggedMealQty = function(entryId, delta) {
+            const state = getNutritionState();
+            const key = getTodayKey();
+            const list = state.logsByDate[key];
+            if (!list) return;
+            const item = list.find(x => x.id === entryId);
+            if (!item) return;
+
+            const prevQty = item.qty && item.qty > 0 ? item.qty : 1;
+            const unitCal = typeof item.unitCal === 'number' ? item.unitCal : (item.cal / prevQty);
+            const unitPro = typeof item.unitPro === 'number' ? item.unitPro : (item.pro / prevQty);
+            const nextQty = Math.round((prevQty + delta) * 100) / 100;
+
+            if (nextQty <= 0) {
+                state.logsByDate[key] = list.filter(x => x.id !== entryId);
+            } else {
+                item.qty = nextQty;
+                item.unitCal = unitCal;
+                item.unitPro = unitPro;
+                item.cal = Math.round(unitCal * nextQty);
+                item.pro = Math.round(unitPro * nextQty);
+            }
+            saveNutritionState(state);
+            renderNutrition();
+        };
+
         window.logSmartDishToToday = function() {
             const raw = document.getElementById('smart-dish-input').value.trim();
             const customTitle = document.getElementById('smart-dish-label').value.trim();
-            const { totalKcal, totalPro } = computeParsedTotals();
+            const { mult, baseKcal, basePro, totalKcal } = computeParsedTotals();
             if (!currentParsedItems.length || totalKcal <= 0) {
                 alert("Enter a dish or ingredients first.");
                 return;
             }
             const fallbackLabel = currentParsedItems.map(i => i.label).join(' + ');
             const entryTitle = customTitle || raw || fallbackLabel;
-            appendFoodEntry(entryTitle, totalKcal, totalPro);
+            appendFoodEntry(entryTitle, baseKcal, basePro, mult);
             document.getElementById('smart-dish-input').value = '';
             document.getElementById('smart-dish-label').value = '';
+            document.getElementById('smart-dish-qty').value = '1';
             currentParsedItems = [];
             renderSmartBreakdownRows();
         };
@@ -1247,25 +1372,25 @@
         window.saveSmartDishPreset = function() {
             const raw = document.getElementById('smart-dish-input').value.trim();
             const customTitle = document.getElementById('smart-dish-label').value.trim();
-            const { totalKcal, totalPro } = computeParsedTotals();
-            if (!currentParsedItems.length || totalKcal <= 0) {
+            const { baseKcal, basePro } = computeParsedTotals();
+            if (!currentParsedItems.length || baseKcal <= 0) {
                 alert("Enter a dish or ingredients first.");
                 return;
             }
             const name = customTitle || raw || currentParsedItems.map(i => i.label).join(' + ');
-            const estGrams = Math.max(50, totalKcal / 1.5);
+            const estGrams = Math.max(50, baseKcal / 1.5);
             const state = getNutritionState();
             state.customFoods.unshift({
                 keys: [name.toLowerCase()],
                 name: name,
-                kcal100g: (totalKcal / estGrams) * 100,
-                pro100g: (totalPro / estGrams) * 100,
+                kcal100g: (baseKcal / estGrams) * 100,
+                pro100g: (basePro / estGrams) * 100,
                 unitGrams: { g: 1, oz: 28.35, cup: estGrams, tbsp: estGrams / 10, pcs: estGrams },
                 defaultUnit: "pcs"
             });
             saveNutritionState(state);
             populateFoodDatalist();
-            alert(`Saved "${name}" (${totalKcal} kcal · ${totalPro}g P) for quick auto-calculation!`);
+            alert(`Saved "${name}" (${baseKcal} kcal · ${basePro}g P per 1×) for quick auto-calculation!`);
         };
 
         window.deleteFoodEntry = function(entryId) {
@@ -1298,14 +1423,20 @@
                 listEl.innerHTML = '<div style="color: var(--text-muted); font-size: 14px;">No food logged yet today.</div>';
             } else {
                 listEl.innerHTML = entries.map(item => {
+                    const q = item.qty && item.qty > 0 ? item.qty : 1;
                     eatenCal += item.cal;
                     eatenPro += item.pro;
                     return `<div class="meal-item">
-                        <div>
+                        <div style="min-width: 0; flex: 1;">
                             <div style="font-weight: bold; font-size: 14px;">${item.name}</div>
                             <div style="color: var(--secondary); font-size: 13px;">${item.cal} kcal · ${item.pro}g protein</div>
                         </div>
-                        <button class="del-btn" onclick="deleteFoodEntry(${item.id})">Remove</button>
+                        <div class="meal-actions">
+                            <button type="button" class="qty-btn" onclick="adjustLoggedMealQty(${item.id}, -0.5)" aria-label="Decrease quantity">-</button>
+                            <span class="qty-badge">${q}×</span>
+                            <button type="button" class="qty-btn" onclick="adjustLoggedMealQty(${item.id}, 0.5)" aria-label="Increase quantity">+</button>
+                            <button type="button" class="del-btn" onclick="deleteFoodEntry(${item.id})">✕</button>
+                        </div>
                     </div>`;
                 }).join('');
             }
